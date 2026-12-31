@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "MultiHotAsr"
-include(":asr-sdk", ":model_pack", ":sample-app")
+include(":asr-sdk", ":sample-app")

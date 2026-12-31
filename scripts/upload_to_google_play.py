@@ -12,6 +12,7 @@ Usage:
 """
 
 import argparse
+import socket
 import sys
 from pathlib import Path
 
@@ -45,6 +46,8 @@ def main():
         print(f"ERROR: AAB file not found: {aab_path}", file=sys.stderr)
         sys.exit(2)
 
+    # Allow up to 10 minutes for Google Play server-side AAB validation on the final chunk.
+    socket.setdefaulttimeout(600)
     creds = service_account.Credentials.from_service_account_file(args.sa_json, scopes=SCOPES)
     service = build("androidpublisher", "v3", credentials=creds, cache_discovery=False)
 

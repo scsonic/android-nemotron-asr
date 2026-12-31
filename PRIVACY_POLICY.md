@@ -19,6 +19,7 @@
 
 ### 3. Permissions
 - **Microphone (`android.permission.RECORD_AUDIO`):** Requested solely to capture live speech input when you explicitly press the "Start Microphone Recording" button. Microphone access stops immediately when you press "Stop & Finalize Utterance" or close the app.
+- **Internet (`android.permission.INTERNET`):** Used solely on first launch to download the open-weight offline speech recognition model (`evankuo/nemotron-3.5-asr-streaming-multihot-0.6b-int8`) from HuggingFace. No audio, text, or user data is ever transmitted.
 
 ### 4. Local Storage
 - On first launch, the bundled offline speech recognition model (`nemotron-3.5-multihot-320ms-int8`) is extracted to the app's private internal storage so it can run without internet access. Uninstalling the app removes all associated local files.
@@ -46,6 +47,7 @@
 
 ### 3. 權限說明
 - **麥克風權限（`android.permission.RECORD_AUDIO`）**：僅在您主動點擊「Start Microphone Recording」進行離線語音辨識測試時使用；當您點擊停止或關閉 App 時，麥克風擷取會立即停止。
+- **網路權限（`android.permission.INTERNET`）**：僅用於首次啟動時從 HuggingFace 下載離線語音模型檔案（`evankuo/nemotron-3.5-asr-streaming-multihot-0.6b-int8`），絕不傳輸任何錄音、辨識文字或個人資料。
 
 ### 4. 本機儲存空間
 - 首次啟動時，應用程式會將內附的離線語音模型檔案解壓至 App 私有內部儲存空間以供離線推論使用；解除安裝本應用程式後，所有本機模型檔案將一併清除。

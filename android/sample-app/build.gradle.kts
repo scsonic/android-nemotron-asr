@@ -10,8 +10,8 @@ android {
         applicationId = "com.scsonic.nemotronasr"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
 
         // Strictly arm64-v8a only (for Google Play ARM64 release)
         ndk {
@@ -52,8 +52,6 @@ android {
     androidResources {
         noCompress += listOf("onnx", "wav", "txt")
     }
-
-    assetPacks += listOf(":model_pack")
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
