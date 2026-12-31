@@ -4,14 +4,14 @@ plugins {
 
 android {
     namespace = "com.scsonic.multihotasr"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.scsonic.nemotronasr"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 2
-        versionName = "1.0.1"
+        targetSdk = 36
+        versionCode = 3
+        versionName = "1.0.2"
 
         // Strictly arm64-v8a only (for Google Play ARM64 release)
         ndk {
