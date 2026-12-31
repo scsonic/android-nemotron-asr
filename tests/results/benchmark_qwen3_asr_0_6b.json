@@ -1,0 +1,1330 @@
+{
+  "summary": {
+    "measurementType": "MEASURED_MACOS_ARM64_M5_PRO",
+    "modelKey": "qwen3_asr_0_6b",
+    "modelName": "Qwen/Qwen3-ASR-0.6B",
+    "supportsNativeStreaming": false,
+    "hotwordMechanism": "system_prompt_context_biasing",
+    "decodingMethod": "modified_beam_search",
+    "allowlistStrategy": "single_pass",
+    "supportedLanguageCount": 34,
+    "modelLoadTimeMs": 1639.88,
+    "peakRssMB": 1541.92,
+    "latency": {
+      "firstPartialP50Ms": 1343.89,
+      "firstPartialP95Ms": 2795.94,
+      "finalP50Ms": 1343.89,
+      "finalP95Ms": 2795.94,
+      "meanRtf": 0.296,
+      "p95Rtf": 0.61
+    },
+    "apiValidation": {
+      "emptyAllowlistRejected": true,
+      "emptyAllowlistCode": "EMPTY_ALLOWLIST",
+      "unsupportedLangRejected": true,
+      "unsupportedLangCode": "UNSUPPORTED_LANGUAGE"
+    },
+    "singleLanguageEval": [
+      {
+        "id": "single_en_us_01",
+        "lang": "en-US",
+        "metric": "WER",
+        "autoRate": 0.0,
+        "allowlistRate": 0.0,
+        "autoText": "The offline speech recognition engine runs completely on device without internet access.",
+        "allowlistText": "The offline speech recognition engine runs completely on device without internet access.",
+        "autoDetectedLang": "en-US"
+      },
+      {
+        "id": "single_ja_jp_01",
+        "lang": "ja-JP",
+        "metric": "CER",
+        "autoRate": 0.0833,
+        "allowlistRate": 0.0,
+        "autoText": "明日の会議は午前10時から東京オフィスで始まります。",
+        "allowlistText": "明日の会議は午前十時から東京オフィスで始まります。",
+        "autoDetectedLang": "ja-JP"
+      },
+      {
+        "id": "single_zh_cn_01",
+        "lang": "zh-CN",
+        "metric": "CER",
+        "autoRate": 0.0,
+        "allowlistRate": 0.0,
+        "autoText": "今天的离线语音识别测试在本地设备上运行非常流畅。",
+        "allowlistText": "今天的离线语音识别测试在本地设备上运行非常流畅。",
+        "autoDetectedLang": "zh-CN"
+      },
+      {
+        "id": "single_zh_tw_01",
+        "lang": "zh-TW",
+        "metric": "CER",
+        "autoRate": 0.375,
+        "allowlistRate": 0.375,
+        "autoText": "今天下午三点，我们在台北办公室讨论新产品的测试进度。",
+        "allowlistText": "今天下午三点，我们在台北办公室讨论新产品的测试进度。",
+        "autoDetectedLang": "zh-CN"
+      },
+      {
+        "id": "single_de_de_01",
+        "lang": "de-DE",
+        "metric": "WER",
+        "autoRate": 0.0,
+        "allowlistRate": 0.0,
+        "autoText": "Guten Morgen, die Spracherkennung funktioniert vollständig offline auf dem Gerät.",
+        "allowlistText": "Guten Morgen, die Spracherkennung funktioniert vollständig offline auf dem Gerät.",
+        "autoDetectedLang": "de-DE"
+      },
+      {
+        "id": "single_fr_fr_01",
+        "lang": "fr-FR",
+        "metric": "WER",
+        "autoRate": 0.1111,
+        "allowlistRate": 0.1111,
+        "autoText": "Bonjour, le système de reconnaissance vocale fonctionne en ligne.",
+        "allowlistText": "Bonjour, le système de reconnaissance vocale fonctionne en ligne.",
+        "autoDetectedLang": "fr-FR"
+      },
+      {
+        "id": "single_ko_kr_01",
+        "lang": "ko-KR",
+        "metric": "CER",
+        "autoRate": 0.0,
+        "allowlistRate": 0.0,
+        "autoText": "안녕하세요. 오늘 오프라인 음성 인식 테스트를 시작하겠습니다.",
+        "allowlistText": "안녕하세요 오늘 오프라인 음성 인식 테스트를 시작하겠습니다.",
+        "autoDetectedLang": "ko-KR"
+      },
+      {
+        "id": "single_es_es_01",
+        "lang": "es-ES",
+        "metric": "WER",
+        "autoRate": 0.0,
+        "allowlistRate": 0.0,
+        "autoText": "Buenos días. El reconocimiento de voz funciona completamente sin conexión.",
+        "allowlistText": "Buenos días. El reconocimiento de voz funciona completamente sin conexión.",
+        "autoDetectedLang": "es-ES"
+      },
+      {
+        "id": "single_ru_ru_01",
+        "lang": "ru-RU",
+        "metric": "WER",
+        "autoRate": 0.0,
+        "allowlistRate": 0.0,
+        "autoText": "Доброе утро. Система распознавания речи работает полностью автономно.",
+        "allowlistText": "Доброе утро. Система распознавания речи работает полностью автономно.",
+        "autoDetectedLang": "ru-RU"
+      }
+    ],
+    "codeSwitchingEval": [
+      {
+        "id": "cs_ja_en_01",
+        "expectedTerms": [
+          "Docker",
+          "Kubernetes",
+          "API"
+        ],
+        "autoRetention": 1.0,
+        "allowlistRetention": 1.0,
+        "autoText": "今日は Dockerと Kubernetes を使って API をデプロイします。",
+        "allowlistText": "今日は Dockerと Kubernetes を使って API をデプロイします。"
+      },
+      {
+        "id": "cs_en_ja_02",
+        "expectedTerms": [
+          "pull request",
+          "ミーティング"
+        ],
+        "autoRetention": 1.0,
+        "allowlistRetention": 1.0,
+        "autoText": "Please check the pull request. それから明日のミーティングに参加してください。",
+        "allowlistText": "Please check the pull request. それから明日のミーティングに参加してください。"
+      },
+      {
+        "id": "cs_zh_en_01",
+        "expectedTerms": [
+          "Python",
+          "ONNX",
+          "Runtime"
+        ],
+        "autoRetention": 0.6667,
+        "allowlistRetention": 0.6667,
+        "autoText": "我们今天要用 Python 和 O N N X Runtime 来部署这个模型。",
+        "allowlistText": "我们今天要用 Python 和 O N N X Runtime 来部署这个模型。"
+      },
+      {
+        "id": "cs_zhtw_en_01",
+        "expectedTerms": [
+          "Android",
+          "Gradle"
+        ],
+        "autoRetention": 1.0,
+        "allowlistRetention": 1.0,
+        "autoText": "请帮我把 Android 的 Gradle 设置更新到最新版本。",
+        "allowlistText": "请帮我把 Android 的 Gradle 设置更新到最新版本。"
+      }
+    ],
+    "outOfAllowlistEval": [
+      {
+        "id": "single_de_de_01",
+        "spokenLang": "de-DE",
+        "allowlist": [
+          "ja-JP",
+          "en-US"
+        ],
+        "outputText": "Good morning. The scratch acknowledgment functions fully offline on the Gerät.",
+        "detectedLang": "en-US",
+        "outputScripts": [
+          "Latin"
+        ],
+        "disallowedScriptLeaked": false,
+        "disallowedLangTagLeaked": false
+      },
+      {
+        "id": "single_fr_fr_01",
+        "spokenLang": "fr-FR",
+        "allowlist": [
+          "ja-JP",
+          "en-US"
+        ],
+        "outputText": "Bonjour, le système de reconnaissance vocale fonctionne en ligne.",
+        "detectedLang": "en-US",
+        "outputScripts": [
+          "Latin"
+        ],
+        "disallowedScriptLeaked": false,
+        "disallowedLangTagLeaked": false
+      },
+      {
+        "id": "single_ko_kr_01",
+        "spokenLang": "ko-KR",
+        "allowlist": [
+          "ja-JP",
+          "en-US"
+        ],
+        "outputText": "こんにちは。今日、オフライン 음声インシートースプルを始行します。",
+        "detectedLang": "ja-JP",
+        "outputScripts": [
+          "Han",
+          "Hangul",
+          "Hiragana",
+          "Katakana"
+        ],
+        "disallowedScriptLeaked": true,
+        "disallowedLangTagLeaked": false
+      },
+      {
+        "id": "single_ru_ru_01",
+        "spokenLang": "ru-RU",
+        "allowlist": [
+          "ja-JP",
+          "en-US"
+        ],
+        "outputText": "Dobrej utro, systema raspoznawania rechy roboty jest północy autonomiczna.",
+        "detectedLang": "en-US",
+        "outputScripts": [
+          "Latin"
+        ],
+        "disallowedScriptLeaked": false,
+        "disallowedLangTagLeaked": false
+      }
+    ],
+    "hotwordEval": {
+      "hitRateWithoutHotwords": 0.0,
+      "hitRateWithHotwords": 0.4286,
+      "falsePositiveRate": 0.0,
+      "positiveDetails": [
+        {
+          "id": "hw_en_01",
+          "hotwords": [
+            "NexRetail",
+            "Qwen",
+            "FastConformer"
+          ],
+          "withoutHotwordsText": "Please open NEX Retail and check the Quin Audio pipeline with Fast Conformer.",
+          "withHotwordsText": "Please open NEX Retail and check the Qwen audio pipeline with FastConformer.",
+          "hitsWithout": 0,
+          "hitsWith": 2
+        },
+        {
+          "id": "hw_ja_en_01",
+          "hotwords": [
+            "NexRetail",
+            "AetherPay"
+          ],
+          "withoutHotwordsText": "NEX Retail の決済画面で Ether Pay を有効にしてください。",
+          "withHotwordsText": "NEX Retail の決済画面で Ether Pay を有効にしてください。",
+          "hitsWithout": 0,
+          "hitsWith": 0
+        },
+        {
+          "id": "hw_zh_en_01",
+          "hotwords": [
+            "NexRetail",
+            "Qwen"
+          ],
+          "withoutHotwordsText": "请确认NX Retail系统里的Quinn语音模块已经启动。",
+          "withHotwordsText": "请确认NexRetail系统里的Quen语音模块已经启动。",
+          "hitsWithout": 0,
+          "hitsWith": 1
+        }
+      ],
+      "negativeDetails": [
+        {
+          "id": "hw_neg_en_01",
+          "confusers": [
+            "NexRetail",
+            "Qwen",
+            "FastConformer",
+            "AetherPay"
+          ],
+          "outputText": "The queen went to the next retail store to pay for a fast train ticket.",
+          "falsePositives": 0
+        },
+        {
+          "id": "hw_neg_ja_01",
+          "confusers": [
+            "NexRetail",
+            "Qwen",
+            "AetherPay"
+          ],
+          "outputText": "次の駅で降りて、近くの店で買い物をします。",
+          "falsePositives": 0
+        }
+      ]
+    },
+    "dynamicSwitchEval": [
+      {
+        "step": 1,
+        "allowlist": [
+          "ja-JP"
+        ],
+        "text": "明日の会議は午前十時から東京オフィスで始まります。"
+      },
+      {
+        "step": 2,
+        "allowlist": [
+          "de-DE"
+        ],
+        "text": "Guten Morgen, die Spracherkennung funktioniert vollständig offline auf dem Gerät."
+      },
+      {
+        "step": 3,
+        "allowlist": [
+          "*"
+        ],
+        "text": "The offline speech recognition engine runs completely on device without internet access."
+      }
+    ],
+    "silenceEdgeCase": {
+      "text": "system",
+      "detectedLang": "en-US"
+    }
+  },
+  "raw": {
+    "allowlistStrategy": "single_pass",
+    "decodingMethod": "modified_beam_search",
+    "hotwordMechanism": "system_prompt_context_biasing",
+    "modelLoadTimeMs": 1639.882042,
+    "modelName": "Qwen/Qwen3-ASR-0.6B",
+    "numThreads": 4,
+    "peakRssMB": 1541.921875,
+    "results": [
+      {
+        "allowlistStatus": {
+          "errorCode": "EMPTY_ALLOWLIST",
+          "message": "Allowed language list cannot be empty. Pass {\"*\"} or call ClearAllowedLanguages() for Auto mode.",
+          "ok": false
+        },
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "api_empty_allowlist",
+        "wav": ""
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "UNSUPPORTED_LANGUAGE",
+          "message": "Language 'xx-ZZ' is not supported by the loaded model's capability list",
+          "ok": false
+        },
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "api_unsupported_lang",
+        "wav": ""
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 5.072125,
+        "detectedLanguageBcp47": "en-US",
+        "detectedLanguageRaw": "English",
+        "finalLatencyMs": 970.141167,
+        "firstPartialMs": 970.141167,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "auto_single_en_us_01",
+        "rtf": 0.19126917554279518,
+        "text": "The offline speech recognition engine runs completely on device without internet access.",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_en_us_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 5.072125,
+        "detectedLanguageBcp47": "en-US",
+        "detectedLanguageRaw": "English",
+        "finalLatencyMs": 1430.036958,
+        "firstPartialMs": 1430.036958,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "allow1_single_en_us_01",
+        "rtf": 0.28194040131108755,
+        "text": "The offline speech recognition engine runs completely on device without internet access.",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_en_us_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.424,
+        "detectedLanguageBcp47": "ja-JP",
+        "detectedLanguageRaw": "Japanese",
+        "finalLatencyMs": 1454.252625,
+        "firstPartialMs": 1454.252625,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "auto_single_ja_jp_01",
+        "rtf": 0.3287189477848101,
+        "text": "明日の会議は午前10時から東京オフィスで始まります。",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_ja_jp_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.424,
+        "detectedLanguageBcp47": "ja-JP",
+        "detectedLanguageRaw": "Japanese",
+        "finalLatencyMs": 3171.643417,
+        "firstPartialMs": 3171.643417,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "allow1_single_ja_jp_01",
+        "rtf": 0.7169175897377938,
+        "text": "明日の会議は午前十時から東京オフィスで始まります。",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_ja_jp_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 5.3458125,
+        "detectedLanguageBcp47": "zh-CN",
+        "detectedLanguageRaw": "Chinese",
+        "finalLatencyMs": 1359.03575,
+        "firstPartialMs": 1359.03575,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "auto_single_zh_cn_01",
+        "rtf": 0.2542243578501865,
+        "text": "今天的离线语音识别测试在本地设备上运行非常流畅。",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_zh_cn_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 5.3458125,
+        "detectedLanguageBcp47": "zh-CN",
+        "detectedLanguageRaw": "Chinese",
+        "finalLatencyMs": 825.617208,
+        "firstPartialMs": 825.617208,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "allow1_single_zh_cn_01",
+        "rtf": 0.15444185668689278,
+        "text": "今天的离线语音识别测试在本地设备上运行非常流畅。",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_zh_cn_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 5.6395,
+        "detectedLanguageBcp47": "zh-CN",
+        "detectedLanguageRaw": "Chinese",
+        "finalLatencyMs": 844.0285,
+        "firstPartialMs": 844.0285,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "auto_single_zh_tw_01",
+        "rtf": 0.14966371132192569,
+        "text": "今天下午三点，我们在台北办公室讨论新产品的测试进度。",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_zh_tw_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 5.6395,
+        "detectedLanguageBcp47": "zh-CN",
+        "detectedLanguageRaw": "Chinese",
+        "finalLatencyMs": 832.028875,
+        "firstPartialMs": 832.028875,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "allow1_single_zh_tw_01",
+        "rtf": 0.14753592960368828,
+        "text": "今天下午三点，我们在台北办公室讨论新产品的测试进度。",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_zh_tw_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 5.2595625,
+        "detectedLanguageBcp47": "de-DE",
+        "detectedLanguageRaw": "German",
+        "finalLatencyMs": 1040.798125,
+        "firstPartialMs": 1040.798125,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "auto_single_de_de_01",
+        "rtf": 0.19788682518745618,
+        "text": "Guten Morgen, die Spracherkennung funktioniert vollständig offline auf dem Gerät.",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_de_de_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 5.2595625,
+        "detectedLanguageBcp47": "de-DE",
+        "detectedLanguageRaw": "German",
+        "finalLatencyMs": 1009.905417,
+        "firstPartialMs": 1009.905417,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "allow1_single_de_de_01",
+        "rtf": 0.19201319824605184,
+        "text": "Guten Morgen, die Spracherkennung funktioniert vollständig offline auf dem Gerät.",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_de_de_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.4558125,
+        "detectedLanguageBcp47": "fr-FR",
+        "detectedLanguageRaw": "French",
+        "finalLatencyMs": 869.152042,
+        "firstPartialMs": 869.152042,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "auto_single_fr_fr_01",
+        "rtf": 0.19506028182289986,
+        "text": "Bonjour, le système de reconnaissance vocale fonctionne en ligne.",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_fr_fr_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.4558125,
+        "detectedLanguageBcp47": "fr-FR",
+        "detectedLanguageRaw": "French",
+        "finalLatencyMs": 1090.177334,
+        "firstPartialMs": 1090.177334,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "allow1_single_fr_fr_01",
+        "rtf": 0.24466409526882021,
+        "text": "Bonjour, le système de reconnaissance vocale fonctionne en ligne.",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_fr_fr_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.535375,
+        "detectedLanguageBcp47": "ko-KR",
+        "detectedLanguageRaw": "Korean",
+        "finalLatencyMs": 1476.117,
+        "firstPartialMs": 1476.117,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "auto_single_ko_kr_01",
+        "rtf": 0.32546746410164534,
+        "text": "안녕하세요. 오늘 오프라인 음성 인식 테스트를 시작하겠습니다.",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_ko_kr_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.535375,
+        "detectedLanguageBcp47": "ko-KR",
+        "detectedLanguageRaw": "Korean",
+        "finalLatencyMs": 1154.11275,
+        "firstPartialMs": 1154.11275,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "allow1_single_ko_kr_01",
+        "rtf": 0.25446909020753516,
+        "text": "안녕하세요 오늘 오프라인 음성 인식 테스트를 시작하겠습니다.",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_ko_kr_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.339,
+        "detectedLanguageBcp47": "es-ES",
+        "detectedLanguageRaw": "Spanish",
+        "finalLatencyMs": 1648.259917,
+        "firstPartialMs": 1648.259917,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "auto_single_es_es_01",
+        "rtf": 0.3798709188753169,
+        "text": "Buenos días. El reconocimiento de voz funciona completamente sin conexión.",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_es_es_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.339,
+        "detectedLanguageBcp47": "es-ES",
+        "detectedLanguageRaw": "Spanish",
+        "finalLatencyMs": 1145.909334,
+        "firstPartialMs": 1145.909334,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "allow1_single_es_es_01",
+        "rtf": 0.2640952601982023,
+        "text": "Buenos días. El reconocimiento de voz funciona completamente sin conexión.",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_es_es_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.5805,
+        "detectedLanguageBcp47": "ru-RU",
+        "detectedLanguageRaw": "Russian",
+        "finalLatencyMs": 3207.326833,
+        "firstPartialMs": 3207.326833,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "auto_single_ru_ru_01",
+        "rtf": 0.7002132590328568,
+        "text": "Доброе утро. Система распознавания речи работает полностью автономно.",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_ru_ru_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.5805,
+        "detectedLanguageBcp47": "ru-RU",
+        "detectedLanguageRaw": "Russian",
+        "finalLatencyMs": 1417.603709,
+        "firstPartialMs": 1417.603709,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "allow1_single_ru_ru_01",
+        "rtf": 0.3094866737255758,
+        "text": "Доброе утро. Система распознавания речи работает полностью автономно.",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_ru_ru_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.424,
+        "detectedLanguageBcp47": "ja-JP",
+        "detectedLanguageRaw": "Japanese",
+        "finalLatencyMs": 1742.045542,
+        "firstPartialMs": 1742.045542,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "auto_single_ja_jp_01_cs",
+        "rtf": 0.39377159629294756,
+        "text": "明日の会議は午前10時から東京オフィスで始まります。",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_ja_jp_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.424,
+        "detectedLanguageBcp47": "ja-JP",
+        "detectedLanguageRaw": "Japanese",
+        "finalLatencyMs": 1878.867584,
+        "firstPartialMs": 1878.867584,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "allow_ja_en_single_ja_jp_01",
+        "rtf": 0.4246988209764918,
+        "text": "明日の会議は午前10時から東京オフィスで始まります。",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_ja_jp_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 5.072125,
+        "detectedLanguageBcp47": "en-US",
+        "detectedLanguageRaw": "English",
+        "finalLatencyMs": 1108.180167,
+        "firstPartialMs": 1108.180167,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "auto_single_en_us_01_cs",
+        "rtf": 0.21848439598787492,
+        "text": "The offline speech recognition engine runs completely on device without internet access.",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_en_us_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 5.072125,
+        "detectedLanguageBcp47": "en-US",
+        "detectedLanguageRaw": "English",
+        "finalLatencyMs": 1074.51375,
+        "firstPartialMs": 1074.51375,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "allow_ja_en_single_en_us_01",
+        "rtf": 0.21184685905808714,
+        "text": "The offline speech recognition engine runs completely on device without internet access.",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_en_us_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 5.826375,
+        "detectedLanguageBcp47": "ja-JP",
+        "detectedLanguageRaw": "Japanese",
+        "finalLatencyMs": 1175.193333,
+        "firstPartialMs": 1175.193333,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "auto_cs_ja_en_01_cs",
+        "rtf": 0.2017023162772736,
+        "text": "今日は Dockerと Kubernetes を使って API をデプロイします。",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/cs_ja_en_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 5.826375,
+        "detectedLanguageBcp47": "ja-JP",
+        "detectedLanguageRaw": "Japanese",
+        "finalLatencyMs": 1231.786334,
+        "firstPartialMs": 1231.786334,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "allow_ja_en_cs_ja_en_01",
+        "rtf": 0.21141556010383816,
+        "text": "今日は Dockerと Kubernetes を使って API をデプロイします。",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/cs_ja_en_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 5.264375,
+        "detectedLanguageBcp47": "ja-JP",
+        "detectedLanguageRaw": "Japanese",
+        "finalLatencyMs": 1445.209458,
+        "firstPartialMs": 1445.209458,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "auto_cs_en_ja_02_cs",
+        "rtf": 0.27452631281016265,
+        "text": "Please check the pull request. それから明日のミーティングに参加してください。",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/cs_en_ja_02.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 5.264375,
+        "detectedLanguageBcp47": "ja-JP",
+        "detectedLanguageRaw": "Japanese",
+        "finalLatencyMs": 1343.885875,
+        "firstPartialMs": 1343.885875,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "allow_ja_en_cs_en_ja_02",
+        "rtf": 0.2552792829158257,
+        "text": "Please check the pull request. それから明日のミーティングに参加してください。",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/cs_en_ja_02.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 5.2595625,
+        "detectedLanguageBcp47": "en-US",
+        "detectedLanguageRaw": "English",
+        "finalLatencyMs": 1165.018,
+        "firstPartialMs": 1165.018,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ooa_ja_en_single_de_de_01",
+        "rtf": 0.2215047354223854,
+        "text": "Good morning. The scratch acknowledgment functions fully offline on the Gerät.",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_de_de_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.4558125,
+        "detectedLanguageBcp47": "en-US",
+        "detectedLanguageRaw": "English",
+        "finalLatencyMs": 1068.075209,
+        "firstPartialMs": 1068.075209,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ooa_ja_en_single_fr_fr_01",
+        "rtf": 0.2397038046372014,
+        "text": "Bonjour, le système de reconnaissance vocale fonctionne en ligne.",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_fr_fr_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.535375,
+        "detectedLanguageBcp47": "ja-JP",
+        "detectedLanguageRaw": "Japanese",
+        "finalLatencyMs": 1521.093583,
+        "firstPartialMs": 1521.093583,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ooa_ja_en_single_ko_kr_01",
+        "rtf": 0.3353843029517956,
+        "text": "こんにちは。今日、オフライン 음声インシートースプルを始行します。",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_ko_kr_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.5805,
+        "detectedLanguageBcp47": "en-US",
+        "detectedLanguageRaw": "English",
+        "finalLatencyMs": 2795.939375,
+        "firstPartialMs": 2795.939375,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ooa_ja_en_single_ru_ru_01",
+        "rtf": 0.6104004748389914,
+        "text": "Dobrej utro, systema raspoznawania rechy roboty jest północy autonomiczna.",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_ru_ru_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 6.0625,
+        "detectedLanguageBcp47": "zh-CN",
+        "detectedLanguageRaw": "Chinese",
+        "finalLatencyMs": 1854.162792,
+        "firstPartialMs": 1854.162792,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "auto_cs_zh_en_01",
+        "rtf": 0.3058412852783505,
+        "text": "我们今天要用 Python 和 O N N X Runtime 来部署这个模型。",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/cs_zh_en_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 6.0625,
+        "detectedLanguageBcp47": "zh-CN",
+        "detectedLanguageRaw": "Chinese",
+        "finalLatencyMs": 1519.393,
+        "firstPartialMs": 1519.393,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "allow_zhcn_en_cs_zh_en_01",
+        "rtf": 0.25062152577319585,
+        "text": "我们今天要用 Python 和 O N N X Runtime 来部署这个模型。",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/cs_zh_en_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 5.1611875,
+        "detectedLanguageBcp47": "zh-CN",
+        "detectedLanguageRaw": "Chinese",
+        "finalLatencyMs": 1459.269375,
+        "firstPartialMs": 1459.269375,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "auto_cs_zhtw_en_01",
+        "rtf": 0.2827390740987418,
+        "text": "请帮我把 Android 的 Gradle 设置更新到最新版本。",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/cs_zhtw_en_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 5.1611875,
+        "detectedLanguageBcp47": "zh-CN",
+        "detectedLanguageRaw": "Chinese",
+        "finalLatencyMs": 1745.666709,
+        "firstPartialMs": 1745.666709,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "allow_zhtw_en_cs_zhtw_en_01",
+        "rtf": 0.3382296630378184,
+        "text": "请帮我把 Android 的 Gradle 设置更新到最新版本。",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/cs_zhtw_en_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.424,
+        "detectedLanguageBcp47": "ja-JP",
+        "detectedLanguageRaw": "Japanese",
+        "finalLatencyMs": 1385.058125,
+        "firstPartialMs": 1385.058125,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "dyn_switch_1_ja",
+        "rtf": 0.3130782380198915,
+        "text": "明日の会議は午前十時から東京オフィスで始まります。",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_ja_jp_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 5.2595625,
+        "detectedLanguageBcp47": "de-DE",
+        "detectedLanguageRaw": "German",
+        "finalLatencyMs": 1444.935208,
+        "firstPartialMs": 1444.935208,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "dyn_switch_2_de",
+        "rtf": 0.2747253612824261,
+        "text": "Guten Morgen, die Spracherkennung funktioniert vollständig offline auf dem Gerät.",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_de_de_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 5.072125,
+        "detectedLanguageBcp47": "en-US",
+        "detectedLanguageRaw": "English",
+        "finalLatencyMs": 1384.420167,
+        "firstPartialMs": 1384.420167,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "dyn_switch_3_wildcard_en",
+        "rtf": 0.2729467761539789,
+        "text": "The offline speech recognition engine runs completely on device without internet access.",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/single_en_us_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.7233125,
+        "detectedLanguageBcp47": "en-US",
+        "detectedLanguageRaw": "English",
+        "finalLatencyMs": 1333.731625,
+        "firstPartialMs": 1333.731625,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "hw_off_hw_en_01",
+        "rtf": 0.2823720905614439,
+        "text": "Please open NEX Retail and check the Quin Audio pipeline with Fast Conformer.",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/hw_en_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.7233125,
+        "detectedLanguageBcp47": "en-US",
+        "detectedLanguageRaw": "English",
+        "finalLatencyMs": 1121.022833,
+        "firstPartialMs": 1121.022833,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "hw_on_hw_en_01",
+        "rtf": 0.2373382732986649,
+        "text": "Please open NEX Retail and check the Qwen audio pipeline with FastConformer.",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/hw_en_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 5.4105625,
+        "detectedLanguageBcp47": "ja-JP",
+        "detectedLanguageRaw": "Japanese",
+        "finalLatencyMs": 1545.064875,
+        "firstPartialMs": 1545.064875,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "hw_off_hw_ja_en_01",
+        "rtf": 0.28556455544132425,
+        "text": "NEX Retail の決済画面で Ether Pay を有効にしてください。",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/hw_ja_en_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 5.4105625,
+        "detectedLanguageBcp47": "ja-JP",
+        "detectedLanguageRaw": "Japanese",
+        "finalLatencyMs": 2116.133042,
+        "firstPartialMs": 2116.133042,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "hw_on_hw_ja_en_01",
+        "rtf": 0.39111146798507546,
+        "text": "NEX Retail の決済画面で Ether Pay を有効にしてください。",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/hw_ja_en_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 5.801875,
+        "detectedLanguageBcp47": "zh-CN",
+        "detectedLanguageRaw": "Chinese",
+        "finalLatencyMs": 1596.636917,
+        "firstPartialMs": 1596.636917,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "hw_off_hw_zh_en_01",
+        "rtf": 0.27519326372939784,
+        "text": "请确认NX Retail系统里的Quinn语音模块已经启动。",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/hw_zh_en_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 5.801875,
+        "detectedLanguageBcp47": "zh-CN",
+        "detectedLanguageRaw": "Chinese",
+        "finalLatencyMs": 1252.455084,
+        "firstPartialMs": 1252.455084,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "hw_on_hw_zh_en_01",
+        "rtf": 0.21587074592265432,
+        "text": "请确认NexRetail系统里的Quen语音模块已经启动。",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/hw_zh_en_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.9595,
+        "detectedLanguageBcp47": "en-US",
+        "detectedLanguageRaw": "English",
+        "finalLatencyMs": 1096.047042,
+        "firstPartialMs": 1096.047042,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "hw_neg_on_hw_neg_en_01",
+        "rtf": 0.27681450738729635,
+        "text": "The queen went to the next retail store to pay for a fast train ticket.",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/hw_neg_en_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.96175,
+        "detectedLanguageBcp47": "ja-JP",
+        "detectedLanguageRaw": "Japanese",
+        "finalLatencyMs": 1198.822625,
+        "firstPartialMs": 1198.822625,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "hw_neg_on_hw_neg_ja_01",
+        "rtf": 0.3025992616899098,
+        "text": "次の駅で降りて、近くの店で買い物をします。",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/hw_neg_ja_01.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 1.5,
+        "detectedLanguageBcp47": "en-US",
+        "detectedLanguageRaw": "English",
+        "finalLatencyMs": 635.469541,
+        "firstPartialMs": 635.469541,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "edge_silence",
+        "rtf": 0.4236463606666667,
+        "text": "system",
+        "wav": "/Users/scsonic/Documents/NewAsr/tests/audio/edge_silence_01.wav"
+      }
+    ],
+    "supportsNativeStreaming": false
+  }
+}

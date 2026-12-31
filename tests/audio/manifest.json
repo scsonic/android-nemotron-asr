@@ -1,0 +1,249 @@
+[
+  {
+    "id": "single_en_us_01",
+    "category": "single_lang",
+    "languages": [
+      "en-US"
+    ],
+    "reference": "The offline speech recognition engine runs completely on device without internet access.",
+    "wav": "audio/single_en_us_01.wav",
+    "duration_sec": 5.072
+  },
+  {
+    "id": "single_ja_jp_01",
+    "category": "single_lang",
+    "languages": [
+      "ja-JP"
+    ],
+    "reference": "明日の会議は午前十時から東京オフィスで始まります。",
+    "wav": "audio/single_ja_jp_01.wav",
+    "duration_sec": 4.424
+  },
+  {
+    "id": "single_zh_cn_01",
+    "category": "single_lang",
+    "languages": [
+      "zh-CN"
+    ],
+    "reference": "今天的离线语音识别测试在本地设备上运行非常流畅。",
+    "wav": "audio/single_zh_cn_01.wav",
+    "duration_sec": 5.346
+  },
+  {
+    "id": "single_zh_tw_01",
+    "category": "single_lang",
+    "languages": [
+      "zh-TW"
+    ],
+    "reference": "今天下午三點我們在台北辦公室討論新產品的測試進度。",
+    "wav": "audio/single_zh_tw_01.wav",
+    "duration_sec": 5.639
+  },
+  {
+    "id": "single_de_de_01",
+    "category": "single_lang",
+    "languages": [
+      "de-DE"
+    ],
+    "reference": "Guten Morgen, die Spracherkennung funktioniert vollständig offline auf dem Gerät.",
+    "wav": "audio/single_de_de_01.wav",
+    "duration_sec": 5.26
+  },
+  {
+    "id": "single_fr_fr_01",
+    "category": "single_lang",
+    "languages": [
+      "fr-FR"
+    ],
+    "reference": "Bonjour, le système de reconnaissance vocale fonctionne hors ligne.",
+    "wav": "audio/single_fr_fr_01.wav",
+    "duration_sec": 4.456
+  },
+  {
+    "id": "single_ko_kr_01",
+    "category": "single_lang",
+    "languages": [
+      "ko-KR"
+    ],
+    "reference": "안녕하세요, 오늘 오프라인 음성 인식 테스트를 시작하겠습니다.",
+    "wav": "audio/single_ko_kr_01.wav",
+    "duration_sec": 4.535
+  },
+  {
+    "id": "single_es_es_01",
+    "category": "single_lang",
+    "languages": [
+      "es-ES"
+    ],
+    "reference": "Buenos días, el reconocimiento de voz funciona completamente sin conexión.",
+    "wav": "audio/single_es_es_01.wav",
+    "duration_sec": 4.339
+  },
+  {
+    "id": "single_ru_ru_01",
+    "category": "single_lang",
+    "languages": [
+      "ru-RU"
+    ],
+    "reference": "Доброе утро, система распознавания речи работает полностью автономно.",
+    "wav": "audio/single_ru_ru_01.wav",
+    "duration_sec": 4.58
+  },
+  {
+    "id": "cs_ja_en_01",
+    "category": "code_switch",
+    "languages": [
+      "ja-JP",
+      "en-US"
+    ],
+    "reference": "今日は Docker と Kubernetes を使って API をデプロイします。",
+    "expected_terms": [
+      "Docker",
+      "Kubernetes",
+      "API"
+    ],
+    "wav": "audio/cs_ja_en_01.wav",
+    "duration_sec": 5.826
+  },
+  {
+    "id": "cs_en_ja_02",
+    "category": "code_switch",
+    "languages": [
+      "en-US",
+      "ja-JP"
+    ],
+    "reference": "Please check the pull request それから明日のミーティングに参加してください。",
+    "expected_terms": [
+      "pull request",
+      "ミーティング"
+    ],
+    "wav": "audio/cs_en_ja_02.wav",
+    "duration_sec": 5.264
+  },
+  {
+    "id": "cs_zh_en_01",
+    "category": "code_switch",
+    "languages": [
+      "zh-CN",
+      "en-US"
+    ],
+    "reference": "我们今天要用 Python 和 ONNX Runtime 来部署这个模型。",
+    "expected_terms": [
+      "Python",
+      "ONNX",
+      "Runtime"
+    ],
+    "wav": "audio/cs_zh_en_01.wav",
+    "duration_sec": 6.062
+  },
+  {
+    "id": "cs_zhtw_en_01",
+    "category": "code_switch",
+    "languages": [
+      "zh-TW",
+      "en-US"
+    ],
+    "reference": "請幫我把 Android 的 Gradle 設定更新到最新版本。",
+    "expected_terms": [
+      "Android",
+      "Gradle"
+    ],
+    "wav": "audio/cs_zhtw_en_01.wav",
+    "duration_sec": 5.161
+  },
+  {
+    "id": "hw_en_01",
+    "category": "hotword_pos",
+    "languages": [
+      "en-US"
+    ],
+    "reference": "Please open NexRetail and check the Qwen audio pipeline with FastConformer.",
+    "hotwords": [
+      "NexRetail",
+      "Qwen",
+      "FastConformer"
+    ],
+    "wav": "audio/hw_en_01.wav",
+    "duration_sec": 4.723
+  },
+  {
+    "id": "hw_ja_en_01",
+    "category": "hotword_pos",
+    "languages": [
+      "ja-JP",
+      "en-US"
+    ],
+    "reference": "NexRetail の決済画面で AetherPay を有効にしてください。",
+    "hotwords": [
+      "NexRetail",
+      "AetherPay"
+    ],
+    "wav": "audio/hw_ja_en_01.wav",
+    "duration_sec": 5.411
+  },
+  {
+    "id": "hw_zh_en_01",
+    "category": "hotword_pos",
+    "languages": [
+      "zh-CN",
+      "en-US"
+    ],
+    "reference": "请确认 NexRetail 系统里的 Qwen 语音模块已经启动。",
+    "hotwords": [
+      "NexRetail",
+      "Qwen"
+    ],
+    "wav": "audio/hw_zh_en_01.wav",
+    "duration_sec": 5.802
+  },
+  {
+    "id": "hw_neg_en_01",
+    "category": "hotword_neg",
+    "languages": [
+      "en-US"
+    ],
+    "reference": "The queen went to the next retail store to pay for a fast train ticket.",
+    "hotwords": [
+      "NexRetail",
+      "Qwen",
+      "FastConformer",
+      "AetherPay"
+    ],
+    "negative_confusers": [
+      "NexRetail",
+      "Qwen",
+      "FastConformer",
+      "AetherPay"
+    ],
+    "wav": "audio/hw_neg_en_01.wav",
+    "duration_sec": 3.959
+  },
+  {
+    "id": "hw_neg_ja_01",
+    "category": "hotword_neg",
+    "languages": [
+      "ja-JP"
+    ],
+    "reference": "次の駅で降りて近くの店で買い物をします。",
+    "hotwords": [
+      "NexRetail",
+      "Qwen",
+      "AetherPay"
+    ],
+    "negative_confusers": [
+      "NexRetail",
+      "Qwen",
+      "AetherPay"
+    ],
+    "wav": "audio/hw_neg_ja_01.wav",
+    "duration_sec": 3.962
+  },
+  {
+    "id": "edge_silence_01",
+    "category": "edge",
+    "languages": [],
+    "reference": "",
+    "wav": "audio/edge_silence_01.wav",
+    "duration_sec": 1.5
+  }
+]

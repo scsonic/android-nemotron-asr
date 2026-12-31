@@ -1,0 +1,111 @@
+Android Offline ASR：語言白名單與 Hotword 功能需求
+適用模型：Qwen3-ASR 0.6B、NVIDIA Nemotron 3.5 ASR Streaming 0.6B
+目標平台：Android ARM64，完全離線
+
+1. 核心目標
+在 Android 離線 ASR 中加入可動態設定的語言白名單（Language Allowlist）。
+呼叫端可以指定本次 Session 允許辨識的語言。模型應盡可能在辨識／解碼階段遵守限制，而不是辨識完成後才把不允許的語言結果刪掉。
+
+語言清單不是固定五種語言。請先依各模型的官方文件、模型設定與實際程式碼，確認它真正支援的語言，再由系統動態取得或建立 capability list。中文、英文、日文、法文、德文只是測試例子，不是限制清單。兩個模型支援的語言可能不同，API 必須回報各模型自己的支援清單。
+
+2. API 設計
+請提供一致的跨模型 API，例如：
+
+supported_languages = get_supported_languages(model)
+session.set_allowed_languages(["ja-JP", "en-US"])
+session.set_allowed_languages(["zh-TW", "en-US"])
+session.set_allowed_languages(["*"])  # 若產品決定用此方式代表不限語言
+
+要求：
+- 語言代碼使用標準 BCP-47，並明確定義模型語言代碼與 BCP-47 的映射。
+- 允許語言可以是一種或多種。
+- 設定前檢查語言是否在該模型支援清單內；不支援時回報明確錯誤，不可靜默忽略。
+- 明確定義空陣列的行為（建議直接回報錯誤）。
+- 未設定白名單時，使用模型原本的 Auto 語言辨識行為。
+- Session 執行中可更新白名單，不需要重新下載模型；最好也不必重新載入模型。
+- 動態更新建議在 utterance 邊界生效。若模型需要重設 decoder/cache，請明確實作並避免舊 Session 狀態污染新設定。
+
+3. 語言限制的辨識行為
+例：Session 只允許日文與英文時，德文、法文等未允許語言不得成為正常辨識候選。即使某段發音與德文相似，也應優先在允許的日文／英文範圍內解讀。
+
+重要：
+- 不可只在 ASR 輸出後做語言過濾。
+- 優先使用模型原生的 language conditioning、prompt、decoder constraint 或其他可行的解碼期控制。
+- 若模型本身只支援單一 target language，請評估如何支援多語言白名單；不可假裝模型原生支援語言陣列。
+- 若必須採用多路辨識、N-best 或模型修改，請說明成本、延遲與準確率影響。
+- 對於聲學上完全無法區分的同音內容，不要求模型猜出真實語言；可以保留不確定性或低信心結果。
+
+4. 同一句混合語言
+同一個 utterance 必須允許混合使用白名單內的多種語言，例如日文＋英文、中英文混講。
+不可把整句強制限制為單一語言，也不可因為句首判定為日文，就把後續英文術語翻譯、刪除或錯誤轉寫。
+請測試語言切換位置、專有名詞、英文技術詞彙及中英／日英混講。
+
+5. Hotword / Context Biasing
+提供 Session 層級的 Hotword API，例如：
+session.set_hotwords(["NexRetail", "Qwen", "特定產品名稱"])
+
+請分別確認兩個模型與 Android Runtime 的實際支援方式：
+- 原生 Hotword / Word Boosting
+- Prompt 或 Context Biasing
+- 若只能透過 prompt 提供詞彙，請說明它與 decoder 層級 hotword biasing 的差異。
+- 支援動態新增、移除及清空 Hotword，不需重新下載模型。
+- 記錄命中率提升及 False Positive，避免為了命中 Hotword 而把一般詞彙誤判成專有名詞。
+
+不可把其他 NeMo／RNN-T 模型的通用功能，直接當成 Nemotron 3.5 ASR checkpoint 已支援的功能；必須驗證指定 checkpoint 和 Android 推論路徑。
+
+6. 模型與 Runtime 查證
+請針對每個模型分別查證並記錄：
+- 官方支援語言及語言代碼。
+- 是否支援 Auto language detection。
+- 是否支援單一語言指定、多語言混合及語言白名單。
+- 語言控制是在 encoder、prompt、decoder、search space，還是輸出後處理。
+- Streaming 是否為該模型與 Android Runtime 的實際能力。
+- Hotword / Word Boosting / Prompt 的實際支援狀態。
+- Android ARM64 可用的 Runtime、模型格式及必要轉換。
+- 哪些功能原生支援，哪些需要自行修改模型、Runtime 或 Adapter。
+
+請以官方模型卡、官方文件及實際 source code 為依據。對未確認項目標示「未驗證」，不要推測成已支援。
+
+7. Android 實作要求
+- 完全離線執行。
+- Android ARM64，提供 Java API 與 JNI/C++ 實作。
+- 優先評估 ONNX Runtime、sherpa-onnx 或模型官方推薦 Runtime；以實際模型相容性決定，不要預設一定可用。
+- 評估 INT8／量化模型、CPU NEON 與可用的硬體加速。
+- Streaming 保留必要的 encoder/decoder cache。
+- 語言白名單與 Hotword 更新不得造成 Session 狀態串線。
+- 提供可重複執行的 benchmark。
+
+8. 驗收與測試
+測試語言應由模型實際支援清單自動產生，不要把語言集合寫死為五種。
+至少涵蓋：
+- 每個模型支援的主要語言。
+- 任選兩種以上語言組合的白名單測試。
+- 同一 utterance 混合兩種白名單語言。
+- 白名單外語言的排除效果。
+- Session 執行中切換白名單。
+- Hotword 新增、移除、命中率與誤觸發。
+- Streaming Partial／Final 結果及長時間穩定性。
+
+請比較 Auto 模式與 Allowlist 模式，記錄：
+- WER／CER。
+- 白名單外語言誤辨識比例。
+- 混合語言保留率。
+- Hotword 命中率與 False Positive。
+- Partial／Final 延遲 P50、P95。
+- Real-Time Factor（RTF）。
+- 模型載入時間、Peak RSS、CPU 使用率。
+- 連續執行穩定性、Crash 與錯誤率。
+
+效能門檻請先提出合理目標，再於指定 Android 實機量測；所有數字必須標示為「目標」或「實測」，不可把預估值寫成實測結果。
+
+9. 交付項目
+- 兩個模型各自的能力／限制比較表。
+- 支援語言清單與 BCP-47 mapping。
+- 統一 Java API、JNI/C++ Adapter。
+- Language Allowlist 與 Hotword 實作。
+- Android ARM64 可執行範例。
+- 測試資料、測試程式及 Benchmark JSON。
+- 清楚列出原生支援、需修改、無法支援及尚未驗證的項目。
+
+最重要的原則：
+語言清單必須依模型實際支援能力決定，不固定為五種；白名單要盡可能影響辨識／解碼本身；同一句仍可混合使用白名單內的多種語言。

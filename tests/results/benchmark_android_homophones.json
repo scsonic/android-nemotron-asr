@@ -1,0 +1,1286 @@
+{
+  "qwen3_asr_0_6b": {
+    "allowlistStrategy": "single_pass",
+    "decodingMethod": "modified_beam_search",
+    "hotwordMechanism": "system_prompt_context_biasing",
+    "modelLoadTimeMs": 4288.493488,
+    "modelName": "Qwen/Qwen3-ASR-0.6B",
+    "numThreads": 4,
+    "peakRssMB": 1539.7109375,
+    "results": [
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.2693125,
+        "detectedLanguageBcp47": "en-US",
+        "detectedLanguageRaw": "English",
+        "finalLatencyMs": 754.822291,
+        "firstPartialMs": 754.822291,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ja_camera_hotel__only_en",
+        "rtf": 0.23088104639736948,
+        "text": "Camera to Hotel's taxi was booked.",
+        "wav": "/data/local/tmp/newasr/audio_homophones/ja_camera_hotel.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.2693125,
+        "detectedLanguageBcp47": "ja-JP",
+        "detectedLanguageRaw": "Japanese",
+        "finalLatencyMs": 801.894427,
+        "firstPartialMs": 801.894427,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ja_camera_hotel__only_ja",
+        "rtf": 0.24527922216062245,
+        "text": "カメラとホテルのタクシーを予約しました。",
+        "wav": "/data/local/tmp/newasr/audio_homophones/ja_camera_hotel.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.2693125,
+        "detectedLanguageBcp47": "zh-CN",
+        "detectedLanguageRaw": "Chinese",
+        "finalLatencyMs": 787.208646,
+        "firstPartialMs": 787.208646,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ja_camera_hotel__only_zh",
+        "rtf": 0.24078721321378732,
+        "text": "彼等与某酒店的看守订了房。",
+        "wav": "/data/local/tmp/newasr/audio_homophones/ja_camera_hotel.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.2693125,
+        "detectedLanguageBcp47": "de-DE",
+        "detectedLanguageRaw": "German",
+        "finalLatencyMs": 822.104114,
+        "firstPartialMs": 822.104114,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ja_camera_hotel__only_de",
+        "rtf": 0.2514608542315854,
+        "text": "Kamera und Hotel-Taxi zu vereinbaren.",
+        "wav": "/data/local/tmp/newasr/audio_homophones/ja_camera_hotel.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.2693125,
+        "detectedLanguageBcp47": "fr-FR",
+        "detectedLanguageRaw": "French",
+        "finalLatencyMs": 823.791302,
+        "firstPartialMs": 823.791302,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ja_camera_hotel__only_fr",
+        "rtf": 0.25197692236517616,
+        "text": "Caméra et hôtel de taxi ont été réservés.",
+        "wav": "/data/local/tmp/newasr/audio_homophones/ja_camera_hotel.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.2693125,
+        "detectedLanguageBcp47": "en-US",
+        "detectedLanguageRaw": "English",
+        "finalLatencyMs": 796.575781,
+        "firstPartialMs": 796.575781,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ja_camera_hotel__en_zh_no_ja",
+        "rtf": 0.24365238287866334,
+        "text": "Camera to hotel's taxi. I booked.",
+        "wav": "/data/local/tmp/newasr/audio_homophones/ja_camera_hotel.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.3048125,
+        "detectedLanguageBcp47": "en-US",
+        "detectedLanguageRaw": "English",
+        "finalLatencyMs": 764.728229,
+        "firstPartialMs": 764.728229,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ja_pure_hello__only_en",
+        "rtf": 0.23139837101197117,
+        "text": "Moshi moshi, good morning, Tetsu.",
+        "wav": "/data/local/tmp/newasr/audio_homophones/ja_pure_hello.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.3048125,
+        "detectedLanguageBcp47": "ja-JP",
+        "detectedLanguageRaw": "Japanese",
+        "finalLatencyMs": 736.68,
+        "firstPartialMs": 736.68,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ja_pure_hello__only_ja",
+        "rtf": 0.2229112846795393,
+        "text": "もしもしおはようございます。テストです。",
+        "wav": "/data/local/tmp/newasr/audio_homophones/ja_pure_hello.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.3048125,
+        "detectedLanguageBcp47": "zh-CN",
+        "detectedLanguageRaw": "Chinese",
+        "finalLatencyMs": 765.636979,
+        "firstPartialMs": 765.636979,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ja_pure_hello__only_zh",
+        "rtf": 0.23167334879058948,
+        "text": "模氏模氏，早上好，各位。这是。",
+        "wav": "/data/local/tmp/newasr/audio_homophones/ja_pure_hello.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.3048125,
+        "detectedLanguageBcp47": "de-DE",
+        "detectedLanguageRaw": "German",
+        "finalLatencyMs": 740.142135,
+        "firstPartialMs": 740.142135,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ja_pure_hello__only_de",
+        "rtf": 0.223958888741797,
+        "text": "Moshi Moshi, guten Morgen, Test.",
+        "wav": "/data/local/tmp/newasr/audio_homophones/ja_pure_hello.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.3048125,
+        "detectedLanguageBcp47": "fr-FR",
+        "detectedLanguageRaw": "French",
+        "finalLatencyMs": 963.330364,
+        "firstPartialMs": 963.330364,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ja_pure_hello__only_fr",
+        "rtf": 0.2914931978743121,
+        "text": "Moi, moi, Monsieur, Bonjour, Monsieur, c'est Tito.",
+        "wav": "/data/local/tmp/newasr/audio_homophones/ja_pure_hello.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.3048125,
+        "detectedLanguageBcp47": "zh-CN",
+        "detectedLanguageRaw": "Chinese",
+        "finalLatencyMs": 871.616978,
+        "firstPartialMs": 871.616978,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ja_pure_hello__en_zh_no_ja",
+        "rtf": 0.26374173360818504,
+        "text": "無私無私。早上好，各位。是T。",
+        "wav": "/data/local/tmp/newasr/audio_homophones/ja_pure_hello.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 2.9546875,
+        "detectedLanguageBcp47": "en-US",
+        "detectedLanguageRaw": "English",
+        "finalLatencyMs": 693.277135,
+        "firstPartialMs": 693.277135,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "de_kamera_cafe__only_en",
+        "rtf": 0.23463636509783184,
+        "text": "Camera, hotel, taxi and coffee. Bitte.",
+        "wav": "/data/local/tmp/newasr/audio_homophones/de_kamera_cafe.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 2.9546875,
+        "detectedLanguageBcp47": "ja-JP",
+        "detectedLanguageRaw": "Japanese",
+        "finalLatencyMs": 792.218646,
+        "firstPartialMs": 792.218646,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "de_kamera_cafe__only_ja",
+        "rtf": 0.2681226512109995,
+        "text": "カメラ、ホテル、タクシー、和カフェ、ビデ。",
+        "wav": "/data/local/tmp/newasr/audio_homophones/de_kamera_cafe.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 2.9546875,
+        "detectedLanguageBcp47": "zh-CN",
+        "detectedLanguageRaw": "Chinese",
+        "finalLatencyMs": 684.73474,
+        "firstPartialMs": 684.73474,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "de_kamera_cafe__only_zh",
+        "rtf": 0.2317452319407721,
+        "text": "相机、酒店、台式机和咖啡。",
+        "wav": "/data/local/tmp/newasr/audio_homophones/de_kamera_cafe.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 2.9546875,
+        "detectedLanguageBcp47": "de-DE",
+        "detectedLanguageRaw": "German",
+        "finalLatencyMs": 741.075885,
+        "firstPartialMs": 741.075885,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "de_kamera_cafe__only_de",
+        "rtf": 0.2508136258064516,
+        "text": "Kamera, Hotel, Taxi und Kaffee bitte.",
+        "wav": "/data/local/tmp/newasr/audio_homophones/de_kamera_cafe.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 2.9546875,
+        "detectedLanguageBcp47": "fr-FR",
+        "detectedLanguageRaw": "French",
+        "finalLatencyMs": 768.949583,
+        "firstPartialMs": 768.949583,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "de_kamera_cafe__only_fr",
+        "rtf": 0.2602473469698572,
+        "text": "Camerar, hôtel, taxi et café, bitte.",
+        "wav": "/data/local/tmp/newasr/audio_homophones/de_kamera_cafe.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 2.9546875,
+        "detectedLanguageBcp47": "en-US",
+        "detectedLanguageRaw": "English",
+        "finalLatencyMs": 804.004062,
+        "firstPartialMs": 804.004062,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "de_kamera_cafe__en_zh_no_ja",
+        "rtf": 0.27211136947646747,
+        "text": "Camera, hotel, taxi, and coffee. Bitte.",
+        "wav": "/data/local/tmp/newasr/audio_homophones/de_kamera_cafe.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.514875,
+        "detectedLanguageBcp47": "en-US",
+        "detectedLanguageRaw": "English",
+        "finalLatencyMs": 760.077656,
+        "firstPartialMs": 760.077656,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "fr_camera_cafe__only_en",
+        "rtf": 0.21624599907535832,
+        "text": "Camera, hotel, taxi, and coffee, please.",
+        "wav": "/data/local/tmp/newasr/audio_homophones/fr_camera_cafe.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.514875,
+        "detectedLanguageBcp47": "ja-JP",
+        "detectedLanguageRaw": "Japanese",
+        "finalLatencyMs": 860.849843,
+        "firstPartialMs": 860.849843,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "fr_camera_cafe__only_ja",
+        "rtf": 0.24491620413243714,
+        "text": "カメラ、ホテル、タクシー、コーヒー、 すみません。",
+        "wav": "/data/local/tmp/newasr/audio_homophones/fr_camera_cafe.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.514875,
+        "detectedLanguageBcp47": "zh-CN",
+        "detectedLanguageRaw": "Chinese",
+        "finalLatencyMs": 806.754635,
+        "firstPartialMs": 806.754635,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "fr_camera_cafe__only_zh",
+        "rtf": 0.2295258394679754,
+        "text": "相机、酒店、台式机、咖啡，先生，请。",
+        "wav": "/data/local/tmp/newasr/audio_homophones/fr_camera_cafe.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.514875,
+        "detectedLanguageBcp47": "de-DE",
+        "detectedLanguageRaw": "German",
+        "finalLatencyMs": 921.555885,
+        "firstPartialMs": 921.555885,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "fr_camera_cafe__only_de",
+        "rtf": 0.26218738504214234,
+        "text": "Kamera, Hotel, Taxi und Kaffee, s'il vous plaît.",
+        "wav": "/data/local/tmp/newasr/audio_homophones/fr_camera_cafe.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.514875,
+        "detectedLanguageBcp47": "fr-FR",
+        "detectedLanguageRaw": "French",
+        "finalLatencyMs": 867.91151,
+        "firstPartialMs": 867.91151,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "fr_camera_cafe__only_fr",
+        "rtf": 0.24692528468295458,
+        "text": "Caméra, hôtel, taxi et café s'il vous plaît.",
+        "wav": "/data/local/tmp/newasr/audio_homophones/fr_camera_cafe.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.514875,
+        "detectedLanguageBcp47": "en-US",
+        "detectedLanguageRaw": "English",
+        "finalLatencyMs": 866.839636,
+        "firstPartialMs": 866.839636,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "fr_camera_cafe__en_zh_no_ja",
+        "rtf": 0.2466203310217291,
+        "text": "Camera, hotel, taxi, and coffee, please.",
+        "wav": "/data/local/tmp/newasr/audio_homophones/fr_camera_cafe.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.9394375,
+        "detectedLanguageBcp47": "en-US",
+        "detectedLanguageRaw": "English",
+        "finalLatencyMs": 1001.904114,
+        "firstPartialMs": 1001.904114,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "zh_coffee_taxi__only_en",
+        "rtf": 0.2028376943730941,
+        "text": "Please buy me a cup of coffee, then take a taxi to the hotel.",
+        "wav": "/data/local/tmp/newasr/audio_homophones/zh_coffee_taxi.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.9394375,
+        "detectedLanguageBcp47": "ja-JP",
+        "detectedLanguageRaw": "Japanese",
+        "finalLatencyMs": 931.006927,
+        "firstPartialMs": 931.006927,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "zh_coffee_taxi__only_ja",
+        "rtf": 0.1884844027280434,
+        "text": "請帮我買一杯コーヒー、然後叫一辆出租車去酒店。",
+        "wav": "/data/local/tmp/newasr/audio_homophones/zh_coffee_taxi.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.9394375,
+        "detectedLanguageBcp47": "zh-CN",
+        "detectedLanguageRaw": "Chinese",
+        "finalLatencyMs": 889.899062,
+        "firstPartialMs": 889.899062,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "zh_coffee_taxi__only_zh",
+        "rtf": 0.18016202492692737,
+        "text": "请帮我买一杯咖啡，然后叫一辆出租车去酒店。",
+        "wav": "/data/local/tmp/newasr/audio_homophones/zh_coffee_taxi.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.9394375,
+        "detectedLanguageBcp47": "de-DE",
+        "detectedLanguageRaw": "German",
+        "finalLatencyMs": 1041.259426,
+        "firstPartialMs": 1041.259426,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "zh_coffee_taxi__only_de",
+        "rtf": 0.21080526395971202,
+        "text": "Bitte kaufe mir einen Kaffee und fahre mit einem Bus zum Hotel.",
+        "wav": "/data/local/tmp/newasr/audio_homophones/zh_coffee_taxi.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.9394375,
+        "detectedLanguageBcp47": "fr-FR",
+        "detectedLanguageRaw": "French",
+        "finalLatencyMs": 1191.892656,
+        "firstPartialMs": 1191.892656,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "zh_coffee_taxi__only_fr",
+        "rtf": 0.24130129311282913,
+        "text": "Pouvez-moi acheter une tasse de café, puis prendre un taxi pour aller à l'hôtel.",
+        "wav": "/data/local/tmp/newasr/audio_homophones/zh_coffee_taxi.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.9394375,
+        "detectedLanguageBcp47": "zh-CN",
+        "detectedLanguageRaw": "Chinese",
+        "finalLatencyMs": 984.60901,
+        "firstPartialMs": 984.60901,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "zh_coffee_taxi__en_zh_no_ja",
+        "rtf": 0.19933626247928027,
+        "text": "请帮我买一杯咖啡，然后叫一辆出租车去酒店。",
+        "wav": "/data/local/tmp/newasr/audio_homophones/zh_coffee_taxi.wav"
+      }
+    ],
+    "supportsNativeStreaming": false
+  },
+  "nemotron_3_5": {
+    "allowlistStrategy": "single_pass",
+    "decodingMethod": "modified_beam_search",
+    "hotwordMechanism": "decoder_context_graph_fst",
+    "modelLoadTimeMs": 5678.047029,
+    "modelName": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+    "numThreads": 4,
+    "peakRssMB": 792.765625,
+    "results": [
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.2693125,
+        "detectedLanguageBcp47": "en-US",
+        "detectedLanguageRaw": "en-US",
+        "finalLatencyMs": 828.449271,
+        "firstPartialMs": 828.449271,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ja_camera_hotel__only_en",
+        "rtf": 0.25340167726395074,
+        "text": "",
+        "wav": "/data/local/tmp/newasr/audio_homophones/ja_camera_hotel.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.2693125,
+        "detectedLanguageBcp47": "ja-JP",
+        "detectedLanguageRaw": "ja-JP",
+        "finalLatencyMs": 929.996874,
+        "firstPartialMs": 162.494166,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ja_camera_hotel__only_ja",
+        "rtf": 0.28446252048404674,
+        "text": "カメラとホテルのタクシーを予約しました",
+        "wav": "/data/local/tmp/newasr/audio_homophones/ja_camera_hotel.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.2693125,
+        "detectedLanguageBcp47": "zh-CN",
+        "detectedLanguageRaw": "zh-CN",
+        "finalLatencyMs": 797.237968,
+        "firstPartialMs": 250.495208,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ja_camera_hotel__only_zh",
+        "rtf": 0.24385492913265405,
+        "text": "卡市哦",
+        "wav": "/data/local/tmp/newasr/audio_homophones/ja_camera_hotel.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.2693125,
+        "detectedLanguageBcp47": "de-DE",
+        "detectedLanguageRaw": "de-DE",
+        "finalLatencyMs": 946.949896,
+        "firstPartialMs": 946.949896,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ja_camera_hotel__only_de",
+        "rtf": 0.28964802110535476,
+        "text": "",
+        "wav": "/data/local/tmp/newasr/audio_homophones/ja_camera_hotel.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.2693125,
+        "detectedLanguageBcp47": "fr-FR",
+        "detectedLanguageRaw": "fr-FR",
+        "finalLatencyMs": 1005.512916,
+        "firstPartialMs": 1005.512916,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ja_camera_hotel__only_fr",
+        "rtf": 0.3075609676346327,
+        "text": "",
+        "wav": "/data/local/tmp/newasr/audio_homophones/ja_camera_hotel.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.2693125,
+        "detectedLanguageBcp47": "",
+        "detectedLanguageRaw": "",
+        "finalLatencyMs": 889.355625,
+        "firstPartialMs": 736.208854,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ja_camera_hotel__en_zh_no_ja",
+        "rtf": 0.2720313903917108,
+        "text": "本約",
+        "wav": "/data/local/tmp/newasr/audio_homophones/ja_camera_hotel.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.3048125,
+        "detectedLanguageBcp47": "en-US",
+        "detectedLanguageRaw": "en-US",
+        "finalLatencyMs": 891.279583,
+        "firstPartialMs": 891.279583,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ja_pure_hello__only_en",
+        "rtf": 0.269691422130605,
+        "text": "",
+        "wav": "/data/local/tmp/newasr/audio_homophones/ja_pure_hello.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.3048125,
+        "detectedLanguageBcp47": "ja-JP",
+        "detectedLanguageRaw": "ja-JP",
+        "finalLatencyMs": 1010.254323,
+        "firstPartialMs": 172.251094,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ja_pure_hello__only_ja",
+        "rtf": 0.3056918729882558,
+        "text": "もしもしおはようございますテストです",
+        "wav": "/data/local/tmp/newasr/audio_homophones/ja_pure_hello.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.3048125,
+        "detectedLanguageBcp47": "zh-CN",
+        "detectedLanguageRaw": "zh-CN",
+        "finalLatencyMs": 879.408749,
+        "firstPartialMs": 879.408749,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ja_pure_hello__only_zh",
+        "rtf": 0.2660994380165289,
+        "text": "",
+        "wav": "/data/local/tmp/newasr/audio_homophones/ja_pure_hello.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.3048125,
+        "detectedLanguageBcp47": "de-DE",
+        "detectedLanguageRaw": "de-DE",
+        "finalLatencyMs": 942.959947,
+        "firstPartialMs": 942.959947,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ja_pure_hello__only_de",
+        "rtf": 0.28532933320725457,
+        "text": "",
+        "wav": "/data/local/tmp/newasr/audio_homophones/ja_pure_hello.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.3048125,
+        "detectedLanguageBcp47": "fr-FR",
+        "detectedLanguageRaw": "fr-FR",
+        "finalLatencyMs": 968.807656,
+        "firstPartialMs": 968.807656,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ja_pure_hello__only_fr",
+        "rtf": 0.2931505663331883,
+        "text": "",
+        "wav": "/data/local/tmp/newasr/audio_homophones/ja_pure_hello.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.3048125,
+        "detectedLanguageBcp47": "",
+        "detectedLanguageRaw": "",
+        "finalLatencyMs": 909.229531,
+        "firstPartialMs": 909.229531,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "ja_pure_hello__en_zh_no_ja",
+        "rtf": 0.2751228794371844,
+        "text": "",
+        "wav": "/data/local/tmp/newasr/audio_homophones/ja_pure_hello.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 2.9546875,
+        "detectedLanguageBcp47": "en-US",
+        "detectedLanguageRaw": "en-US",
+        "finalLatencyMs": 917.343489,
+        "firstPartialMs": 436.191718,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "de_kamera_cafe__only_en",
+        "rtf": 0.3104705621152829,
+        "text": "",
+        "wav": "/data/local/tmp/newasr/audio_homophones/de_kamera_cafe.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 2.9546875,
+        "detectedLanguageBcp47": "ja-JP",
+        "detectedLanguageRaw": "ja-JP",
+        "finalLatencyMs": 908.295572,
+        "firstPartialMs": 908.295572,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "de_kamera_cafe__only_ja",
+        "rtf": 0.3074083374299313,
+        "text": "",
+        "wav": "/data/local/tmp/newasr/audio_homophones/de_kamera_cafe.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 2.9546875,
+        "detectedLanguageBcp47": "zh-CN",
+        "detectedLanguageRaw": "zh-CN",
+        "finalLatencyMs": 905.089218,
+        "firstPartialMs": 905.089218,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "de_kamera_cafe__only_zh",
+        "rtf": 0.3063231620941301,
+        "text": "",
+        "wav": "/data/local/tmp/newasr/audio_homophones/de_kamera_cafe.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 2.9546875,
+        "detectedLanguageBcp47": "de-DE",
+        "detectedLanguageRaw": "de-DE",
+        "finalLatencyMs": 959.447083,
+        "firstPartialMs": 277.413646,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "de_kamera_cafe__only_de",
+        "rtf": 0.32472032423056585,
+        "text": "Hotel, Taxi und Kaffee bitte",
+        "wav": "/data/local/tmp/newasr/audio_homophones/de_kamera_cafe.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 2.9546875,
+        "detectedLanguageBcp47": "fr-FR",
+        "detectedLanguageRaw": "fr-FR",
+        "finalLatencyMs": 902.436614,
+        "firstPartialMs": 651.225051,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "de_kamera_cafe__only_fr",
+        "rtf": 0.30542540082496034,
+        "text": "",
+        "wav": "/data/local/tmp/newasr/audio_homophones/de_kamera_cafe.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 2.9546875,
+        "detectedLanguageBcp47": "",
+        "detectedLanguageRaw": "",
+        "finalLatencyMs": 982.120156,
+        "firstPartialMs": 309.178854,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "de_kamera_cafe__en_zh_no_ja",
+        "rtf": 0.3323939184769963,
+        "text": "Hotel, Taxi und Kaffee bitte",
+        "wav": "/data/local/tmp/newasr/audio_homophones/de_kamera_cafe.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.514875,
+        "detectedLanguageBcp47": "en-US",
+        "detectedLanguageRaw": "en-US",
+        "finalLatencyMs": 1109.663228,
+        "firstPartialMs": 253.473958,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "fr_camera_cafe__only_en",
+        "rtf": 0.3157048907855898,
+        "text": "s'il vous plaît",
+        "wav": "/data/local/tmp/newasr/audio_homophones/fr_camera_cafe.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.514875,
+        "detectedLanguageBcp47": "ja-JP",
+        "detectedLanguageRaw": "ja-JP",
+        "finalLatencyMs": 1018.412031,
+        "firstPartialMs": 1018.412031,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "fr_camera_cafe__only_ja",
+        "rtf": 0.2897434563106796,
+        "text": "",
+        "wav": "/data/local/tmp/newasr/audio_homophones/fr_camera_cafe.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.514875,
+        "detectedLanguageBcp47": "zh-CN",
+        "detectedLanguageRaw": "zh-CN",
+        "finalLatencyMs": 1040.427083,
+        "firstPartialMs": 1040.427083,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "fr_camera_cafe__only_zh",
+        "rtf": 0.2960068517372595,
+        "text": "",
+        "wav": "/data/local/tmp/newasr/audio_homophones/fr_camera_cafe.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.514875,
+        "detectedLanguageBcp47": "de-DE",
+        "detectedLanguageRaw": "de-DE",
+        "finalLatencyMs": 1077.875885,
+        "firstPartialMs": 1077.875885,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "fr_camera_cafe__only_de",
+        "rtf": 0.30666122835093707,
+        "text": "",
+        "wav": "/data/local/tmp/newasr/audio_homophones/fr_camera_cafe.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.514875,
+        "detectedLanguageBcp47": "fr-FR",
+        "detectedLanguageRaw": "fr-FR",
+        "finalLatencyMs": 1199.439895,
+        "firstPartialMs": 294.679374,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "fr_camera_cafe__only_fr",
+        "rtf": 0.34124681389807604,
+        "text": "Caméra, hôtel, taxi et café, s'il vous plaît",
+        "wav": "/data/local/tmp/newasr/audio_homophones/fr_camera_cafe.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 3.514875,
+        "detectedLanguageBcp47": "",
+        "detectedLanguageRaw": "",
+        "finalLatencyMs": 1170.624114,
+        "firstPartialMs": 293.414219,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "fr_camera_cafe__en_zh_no_ja",
+        "rtf": 0.3330485761229062,
+        "text": "Caméra, hôtel, taxi et café, s'il vous plaît",
+        "wav": "/data/local/tmp/newasr/audio_homophones/fr_camera_cafe.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.9394375,
+        "detectedLanguageBcp47": "en-US",
+        "detectedLanguageRaw": "en-US",
+        "finalLatencyMs": 1552.394426,
+        "firstPartialMs": 1552.394426,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "zh_coffee_taxi__only_en",
+        "rtf": 0.3142856703825081,
+        "text": "",
+        "wav": "/data/local/tmp/newasr/audio_homophones/zh_coffee_taxi.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.9394375,
+        "detectedLanguageBcp47": "ja-JP",
+        "detectedLanguageRaw": "ja-JP",
+        "finalLatencyMs": 1606.190625,
+        "firstPartialMs": 311.41599,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "zh_coffee_taxi__only_ja",
+        "rtf": 0.32517682934544667,
+        "text": "然后教一辆出足去酒店",
+        "wav": "/data/local/tmp/newasr/audio_homophones/zh_coffee_taxi.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.9394375,
+        "detectedLanguageBcp47": "zh-CN",
+        "detectedLanguageRaw": "zh-CN",
+        "finalLatencyMs": 1546.688802,
+        "firstPartialMs": 273.257396,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "zh_coffee_taxi__only_zh",
+        "rtf": 0.31313055423821023,
+        "text": "请帮我买一杯咖啡, 然后叫一辆出租车去酒店",
+        "wav": "/data/local/tmp/newasr/audio_homophones/zh_coffee_taxi.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.9394375,
+        "detectedLanguageBcp47": "de-DE",
+        "detectedLanguageRaw": "de-DE",
+        "finalLatencyMs": 1574.76276,
+        "firstPartialMs": 1574.76276,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "zh_coffee_taxi__only_de",
+        "rtf": 0.3188141888625982,
+        "text": "",
+        "wav": "/data/local/tmp/newasr/audio_homophones/zh_coffee_taxi.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.9394375,
+        "detectedLanguageBcp47": "fr-FR",
+        "detectedLanguageRaw": "fr-FR",
+        "finalLatencyMs": 1617.190573,
+        "firstPartialMs": 1617.190573,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "zh_coffee_taxi__only_fr",
+        "rtf": 0.3274037930432362,
+        "text": "",
+        "wav": "/data/local/tmp/newasr/audio_homophones/zh_coffee_taxi.wav"
+      },
+      {
+        "allowlistStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "audioDurationSec": 4.9394375,
+        "detectedLanguageBcp47": "",
+        "detectedLanguageRaw": "",
+        "finalLatencyMs": 1588.21552,
+        "firstPartialMs": 280.965572,
+        "hotwordStatus": {
+          "errorCode": "OK",
+          "message": "",
+          "ok": true
+        },
+        "job_id": "zh_coffee_taxi__en_zh_no_ja",
+        "rtf": 0.32153772975161643,
+        "text": "请帮我买一杯咖啡, 然后叫一辆出租车去酒店",
+        "wav": "/data/local/tmp/newasr/audio_homophones/zh_coffee_taxi.wav"
+      }
+    ],
+    "supportsNativeStreaming": true
+  }
+}

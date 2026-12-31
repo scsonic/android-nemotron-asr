@@ -1,0 +1,905 @@
+diff --git a/sherpa-onnx/csrc/offline-recognizer-qwen3-asr-impl.cc b/sherpa-onnx/csrc/offline-recognizer-qwen3-asr-impl.cc
+index a8f6f3b..6bb7475 100644
+--- a/sherpa-onnx/csrc/offline-recognizer-qwen3-asr-impl.cc
++++ b/sherpa-onnx/csrc/offline-recognizer-qwen3-asr-impl.cc
+@@ -27,6 +27,7 @@
+ #endif
+ 
+ #include "onnxruntime_cxx_api.h"  // NOLINT
++#include "sherpa-onnx/csrc/language-allowlist-utils.h"
+ #include "sherpa-onnx/csrc/macros.h"
+ #include "sherpa-onnx/csrc/math.h"
+ #include "sherpa-onnx/csrc/onnx-utils.h"
+@@ -566,9 +567,50 @@ int64_t OfflineRecognizerQwen3ASRImpl::SampleTokenFromLogitsFp16OrFp32(
+   return found_valid ? best : 0;
+ }
+ 
++std::shared_ptr<const std::vector<uint8_t>>
++OfflineRecognizerQwen3ASRImpl::GetOrBuildScriptMask(
++    const std::string &allowed_csv,
++    const std::vector<std::string> &allowed_langs, int32_t vocab_size) const {
++  if (allowed_langs.empty() || vocab_size <= 0) {
++    return nullptr;
++  }
++  uint32_t script_mask = allowlist::AllowedScriptsForLanguages(allowed_langs);
++  if (script_mask == allowlist::kScriptAll) {
++    return nullptr;
++  }
++
++  std::lock_guard<std::mutex> lock(script_mask_mutex_);
++  auto it = script_mask_cache_.find(allowed_csv);
++  if (it != script_mask_cache_.end() &&
++      static_cast<int32_t>(it->second->size()) == vocab_size) {
++    return it->second;
++  }
++
++  const int64_t eos_id = tokenizer_->GetEosTokenId();
++  const int64_t im_end_id = tokenizer_->GetImEndTokenId();
++  const int64_t eot_id = tokenizer_->GetTokenId("<|endoftext|>");
++  auto mask = std::make_shared<std::vector<uint8_t>>(vocab_size, 1);
++  const int32_t tok_vocab = tokenizer_->VocabSize();
++  const int32_t limit = std::min(vocab_size, tok_vocab);
++  for (int32_t tid = 0; tid < limit; ++tid) {
++    if (tid == eos_id || tid == im_end_id || tid == eot_id ||
++        tid == asr_text_token_id_) {
++      (*mask)[tid] = 1;
++      continue;
++    }
++    std::string decoded = tokenizer_->Decode({static_cast<int64_t>(tid)});
++    if (!allowlist::IsTokenAllowedByScriptMask(decoded, script_mask)) {
++      (*mask)[tid] = 0;
++    }
++  }
++  script_mask_cache_[allowed_csv] = mask;
++  return mask;
++}
++
+ int64_t OfflineRecognizerQwen3ASRImpl::SampleTokenFromLogits(
+     const Ort::Value &logits, int32_t time_index, float temperature,
+-    float top_p) const {
++    float top_p, const std::vector<int64_t> *allowed_ids,
++    const std::vector<uint8_t> *token_mask) const {
+   auto info = logits.GetTensorTypeAndShapeInfo();
+   auto shape = info.GetShape();
+   if (shape.size() < 3 || shape[1] <= 0 || shape[2] <= 0 || time_index < 0) {
+@@ -604,6 +646,45 @@ int64_t OfflineRecognizerQwen3ASRImpl::SampleTokenFromLogits(
+                         : static_cast<const void *>(
+                               reinterpret_cast<const float *>(base) + offset);
+ 
++  auto read_logit = [&](int32_t i) -> float {
++    if (is_fp16) {
++      return HalfBitsToFloat(reinterpret_cast<const uint16_t *>(row)[i]);
++    }
++    return reinterpret_cast<const float *>(row)[i];
++  };
++
++  // Mode 1: Strict prefix-trie constraint (used during language-header phase).
++  if (allowed_ids != nullptr && !allowed_ids->empty()) {
++    int64_t best_id = (*allowed_ids)[0];
++    float best_val = -std::numeric_limits<float>::infinity();
++    for (int64_t tid : *allowed_ids) {
++      if (tid < 0 || tid >= vocab_size) continue;
++      float v = read_logit(static_cast<int32_t>(tid));
++      if (std::isfinite(v) && v > best_val) {
++        best_val = v;
++        best_id = tid;
++      }
++    }
++    return best_id;
++  }
++
++  // Mode 2: Disjoint-script token mask (used during post-<asr_text> decoding).
++  if (token_mask != nullptr &&
++      static_cast<int32_t>(token_mask->size()) == vocab_size) {
++    const uint8_t *m = token_mask->data();
++    int64_t best_id = 0;
++    float best_val = -std::numeric_limits<float>::infinity();
++    for (int32_t i = 0; i < vocab_size; ++i) {
++      if (!m[i]) continue;
++      float v = read_logit(i);
++      if (std::isfinite(v) && v > best_val) {
++        best_val = v;
++        best_id = i;
++      }
++    }
++    return best_id;
++  }
++
+   return SampleTokenWithTemperatureAndTopP(row, is_fp16, vocab_size,
+                                            temperature, top_p);
+ }
+@@ -850,6 +931,42 @@ OfflineRecognitionResult OfflineRecognizerQwen3ASRImpl::GenerateText(
+     language = stream->GetOption("language");
+   }
+ 
++  // Decode-time Language Allowlist support via SetOption("allowed_languages",
++  // "Japanese,English").
++  std::string allowed_csv;
++  std::vector<std::string> allowed_langs;
++  std::vector<std::vector<int64_t>> allowed_header_seqs;
++  bool constrain_header = false;
++  if (stream->HasOption("allowed_languages")) {
++    allowed_csv = stream->GetOption("allowed_languages");
++    if (!allowed_csv.empty() && allowed_csv != "*") {
++      allowed_langs = allowlist::SplitCsv(allowed_csv);
++      bool has_wildcard = false;
++      for (const auto &l : allowed_langs) {
++        if (l == "*" || allowlist::ToLowerAscii(l) == "auto") {
++          has_wildcard = true;
++          break;
++        }
++      }
++      if (has_wildcard) {
++        allowed_langs.clear();
++      } else if (allowed_langs.size() == 1) {
++        language = allowed_langs[0];
++      } else if (allowed_langs.size() >= 2 && asr_text_token_id_ >= 0) {
++        language.clear();
++        constrain_header = true;
++        for (const auto &l : allowed_langs) {
++          auto seq = tokenizer_->Encode("language " + l);
++          seq.push_back(asr_text_token_id_);
++          allowed_header_seqs.push_back(std::move(seq));
++        }
++        auto none_seq = tokenizer_->Encode("language None");
++        none_seq.push_back(asr_text_token_id_);
++        allowed_header_seqs.push_back(std::move(none_seq));
++      }
++    }
++  }
++
+   int32_t before_len = 0;
+   int32_t fake_audio_token_len = 0;
+   std::vector<int64_t> source_ids = BuildSourceIds(
+@@ -1020,7 +1137,42 @@ OfflineRecognitionResult OfflineRecognizerQwen3ASRImpl::GenerateText(
+     return result;
+   }
+ 
+-  int64_t next_id = SampleTokenFromLogits(logits, last_idx, temperature, top_p);
++  const int32_t vocab_size_for_mask = static_cast<int32_t>(log_shape[2]);
++  std::shared_ptr<const std::vector<uint8_t>> script_mask_ptr;
++  if (!allowed_langs.empty()) {
++    script_mask_ptr =
++        GetOrBuildScriptMask(allowed_csv, allowed_langs, vocab_size_for_mask);
++  }
++  const std::vector<uint8_t> *script_mask = script_mask_ptr.get();
++  bool in_header_phase = constrain_header;
++
++  auto get_valid_header_next = [&](const std::vector<int64_t> &prefix) {
++    std::vector<int64_t> valid;
++    const size_t plen = prefix.size();
++    for (const auto &seq : allowed_header_seqs) {
++      if (seq.size() > plen &&
++          std::equal(prefix.begin(), prefix.end(), seq.begin())) {
++        int64_t cand = seq[plen];
++        if (std::find(valid.begin(), valid.end(), cand) == valid.end()) {
++          valid.push_back(cand);
++        }
++      }
++    }
++    return valid;
++  };
++
++  int64_t next_id = 0;
++  if (in_header_phase) {
++    auto valid_next = get_valid_header_next(generated_ids);
++    next_id = SampleTokenFromLogits(logits, last_idx, temperature, top_p,
++                                    &valid_next, nullptr);
++    if (next_id == asr_text_token_id_) {
++      in_header_phase = false;
++    }
++  } else {
++    next_id = SampleTokenFromLogits(logits, last_idx, temperature, top_p,
++                                    nullptr, script_mask);
++  }
+ 
+   if (is_end(next_id)) {
+     if (config_.model_config.debug) {
+@@ -1112,7 +1264,23 @@ OfflineRecognitionResult OfflineRecognizerQwen3ASRImpl::GenerateText(
+       break;
+     }
+ 
+-    next_id = SampleTokenFromLogits(logits, time_dim2 - 1, temperature, top_p);
++    if (in_header_phase) {
++      auto valid_next = get_valid_header_next(generated_ids);
++      if (!valid_next.empty()) {
++        next_id = SampleTokenFromLogits(logits, time_dim2 - 1, temperature,
++                                        top_p, &valid_next, nullptr);
++        if (next_id == asr_text_token_id_) {
++          in_header_phase = false;
++        }
++      } else {
++        in_header_phase = false;
++        next_id = SampleTokenFromLogits(logits, time_dim2 - 1, temperature,
++                                        top_p, nullptr, script_mask);
++      }
++    } else {
++      next_id = SampleTokenFromLogits(logits, time_dim2 - 1, temperature, top_p,
++                                      nullptr, script_mask);
++    }
+ 
+     if (is_end(next_id)) {
+       break;
+@@ -1152,10 +1320,14 @@ OfflineRecognitionResult OfflineRecognizerQwen3ASRImpl::GenerateText(
+       std::string prefix_text = tokenizer_->Decode(prefix_ids);
+       if (prefix_text.rfind("language ", 0) == 0 && prefix_text.size() >= 10 &&
+           prefix_text.compare(prefix_text.size() - 10, 10, "<asr_text>") == 0) {
++        result.lang = prefix_text.substr(9, prefix_text.size() - 9 - 10);
+         cleaned_ids.assign(std::next(asr_text_it), generated_ids.end());
+       }
+     }
+   }
++  if (result.lang.empty() && !language.empty()) {
++    result.lang = language;
++  }
+ 
+   result.text = tokenizer_->Decode(cleaned_ids);
+   RemoveUtf8ReplacementChars(&result.text);
+diff --git a/sherpa-onnx/csrc/offline-recognizer-qwen3-asr-impl.h b/sherpa-onnx/csrc/offline-recognizer-qwen3-asr-impl.h
+index b9aa1ba..f198f3b 100644
+--- a/sherpa-onnx/csrc/offline-recognizer-qwen3-asr-impl.h
++++ b/sherpa-onnx/csrc/offline-recognizer-qwen3-asr-impl.h
+@@ -10,6 +10,7 @@
+ #include <mutex>
+ #include <random>
+ #include <string>
++#include <unordered_map>
+ #include <utility>
+ #include <vector>
+ 
+@@ -61,7 +62,14 @@ class OfflineRecognizerQwen3ASRImpl : public OfflineRecognizerImpl {
+   int64_t SampleTokenFromLogitsFp16OrFp32(const void *logits, bool is_fp16,
+                                           int32_t vocab_size) const;
+   int64_t SampleTokenFromLogits(const Ort::Value &logits, int32_t time_index,
+-                                float temperature, float top_p) const;
++                                float temperature, float top_p,
++                                const std::vector<int64_t> *allowed_ids = nullptr,
++                                const std::vector<uint8_t> *token_mask = nullptr) const;
++
++  std::shared_ptr<const std::vector<uint8_t>> GetOrBuildScriptMask(
++      const std::string &allowed_csv,
++      const std::vector<std::string> &allowed_langs,
++      int32_t vocab_size) const;
+ 
+   int64_t SampleTokenWithTemperatureAndTopP(const void *logits, bool is_fp16,
+                                             int32_t vocab_size,
+@@ -88,6 +96,10 @@ class OfflineRecognizerQwen3ASRImpl : public OfflineRecognizerImpl {
+   // sherpa-onnx-offline-parallel.cc), so draws from rng_ must be serialized to
+   // avoid a data race.
+   mutable std::mutex rng_mutex_;
++  mutable std::mutex script_mask_mutex_;
++  mutable std::unordered_map<std::string,
++                             std::shared_ptr<const std::vector<uint8_t>>>
++      script_mask_cache_;
+ };
+ 
+ }  // namespace sherpa_onnx
+diff --git a/sherpa-onnx/csrc/online-recognizer-transducer-nemo-impl.h b/sherpa-onnx/csrc/online-recognizer-transducer-nemo-impl.h
+index a580302..f9a0d21 100644
+--- a/sherpa-onnx/csrc/online-recognizer-transducer-nemo-impl.h
++++ b/sherpa-onnx/csrc/online-recognizer-transducer-nemo-impl.h
+@@ -12,15 +12,18 @@
+ #include <fstream>
+ #include <ios>
+ #include <memory>
++#include <mutex>
+ #include <regex>  // NOLINT
+ #include <sstream>
+ #include <string>
++#include <unordered_map>
+ #include <unordered_set>
+ #include <utility>
+ #include <vector>
+ 
+ #include "sherpa-onnx/csrc/context-graph.h"
+ #include "sherpa-onnx/csrc/file-utils.h"
++#include "sherpa-onnx/csrc/language-allowlist-utils.h"
+ #include "sherpa-onnx/csrc/macros.h"
+ #include "sherpa-onnx/csrc/online-recognizer-impl.h"
+ #include "sherpa-onnx/csrc/online-recognizer.h"
+@@ -198,10 +201,11 @@ class OnlineRecognizerTransducerNeMoImpl : public OnlineRecognizerImpl {
+     const auto &decoder_result = s->GetResult();
+     bool has_language_tag =
+         !language_tag_token_ids_.empty() && ContainsLanguageTag(decoder_result);
++    bool keep_lang_tag = s->GetOptionInt("keep_lang_tag", 0) != 0;
+     // Per-stream option "remove_cjk_space": use 1 or 0. 0 means disable,
+     // non-zero (default 1) means enable removing spaces between CJK
+     // characters of scripts without word spacing.
+-    auto r = has_language_tag
++    auto r = (has_language_tag && !keep_lang_tag)
+                  ? Convert(FilterLanguageTags(decoder_result), symbol_table_,
+                            frame_shift_ms, subsampling_factor,
+                            s->GetCurrentSegment(), s->GetNumFramesSinceStart(),
+@@ -293,9 +297,24 @@ class OnlineRecognizerTransducerNeMoImpl : public OnlineRecognizerImpl {
+ 
+     auto states = model_->StackStates(std::move(encoder_states));
+     int32_t num_states = states.size();  // num_states = 3
++    for (int32_t i = 0; i != n; ++i) {
++      ApplyStreamAllowlistMask(ss[i]);
++    }
+     auto language_prompt_ids = GetLanguagePromptIds(ss, n);
++    std::vector<float> language_prompt_masks;
++    if (model_->HasMultiHotPrompt()) {
++      int32_t np = model_->NumPrompts();
++      language_prompt_masks.reserve(static_cast<size_t>(n) * np);
++      for (int32_t i = 0; i != n; ++i) {
++        std::string key = ss[i]->GetOption("allowed_languages");
++        if (key.empty()) key = ss[i]->GetOption("language");
++        auto m = model_->BuildMultiHotPromptMask(key);
++        language_prompt_masks.insert(language_prompt_masks.end(), m.begin(),
++                                     m.end());
++      }
++    }
+     auto t = model_->RunEncoder(std::move(x), std::move(states),
+-                                language_prompt_ids);
++                                language_prompt_ids, language_prompt_masks);
+     // t[0] encoder_out, float tensor, (batch_size, dim, T)
+     // t[1] next states
+ 
+@@ -497,12 +516,104 @@ class OnlineRecognizerTransducerNeMoImpl : public OnlineRecognizerImpl {
+ 
+     ans.reserve(n);
+     for (int32_t i = 0; i != n; ++i) {
+-      ans.push_back(model_->GetLanguagePromptId(ss[i]->GetOption("language")));
++      const std::string &explicit_lang = ss[i]->GetOption("language");
++      if (!explicit_lang.empty()) {
++        ans.push_back(model_->GetLanguagePromptId(explicit_lang));
++        continue;
++      }
++      const std::string &allow_csv = ss[i]->GetOption("allowed_languages");
++      if (!allow_csv.empty() && allow_csv != "*") {
++        auto langs = allowlist::SplitCsv(allow_csv);
++        if (langs.size() == 1) {
++          ans.push_back(model_->GetLanguagePromptId(langs[0]));
++          continue;
++        }
++        // Multiple allowed languages: run encoder in auto mode; decode-time
++        // token masking constrains language tags and disjoint scripts.
++        ans.push_back(model_->GetLanguagePromptId("auto"));
++        continue;
++      }
++      ans.push_back(model_->GetLanguagePromptId("auto"));
+     }
+ 
+     return ans;
+   }
+ 
++  void ApplyStreamAllowlistMask(OnlineStream *s) const {
++    const std::string &allow_csv = s->GetOption("allowed_languages");
++    if (allow_csv.empty() || allow_csv == "*") {
++      if (s->GetTokenMask() != nullptr) {
++        s->SetTokenMask(nullptr);
++      }
++      return;
++    }
++    auto langs = allowlist::SplitCsv(allow_csv);
++    if (langs.empty()) {
++      s->SetTokenMask(nullptr);
++      return;
++    }
++    for (const auto &l : langs) {
++      if (l == "*" || allowlist::ToLowerAscii(l) == "auto") {
++        s->SetTokenMask(nullptr);
++        return;
++      }
++    }
++
++    std::lock_guard<std::mutex> lock(allowlist_mask_mutex_);
++    auto it = allowlist_mask_cache_.find(allow_csv);
++    if (it != allowlist_mask_cache_.end()) {
++      s->SetTokenMask(it->second);
++      return;
++    }
++
++    int32_t vocab_size = model_->VocabSize();
++    int32_t blank_id = vocab_size - 1;
++    uint32_t script_mask = allowlist::AllowedScriptsForLanguages(langs);
++
++    std::unordered_set<std::string> allowed_norm;
++    for (const auto &l : langs) {
++      std::string norm = allowlist::ToLowerAscii(l);
++      allowed_norm.insert(norm);
++      auto dash = norm.find('-');
++      if (dash != std::string::npos) {
++        allowed_norm.insert(norm.substr(0, dash));
++      }
++    }
++
++    auto mask = std::make_shared<std::vector<uint8_t>>(vocab_size, 1);
++    for (int32_t tid = 0; tid < vocab_size; ++tid) {
++      if (tid == blank_id) {
++        (*mask)[tid] = 1;
++        continue;
++      }
++      if (!symbol_table_.Contains(tid)) {
++        continue;
++      }
++      const std::string sym = symbol_table_[tid];
++      if (language_tag_token_ids_.count(tid)) {
++        std::string inner =
++            sym.size() >= 2 ? sym.substr(1, sym.size() - 2) : sym;
++        std::string inner_norm = allowlist::ToLowerAscii(inner);
++        std::string inner_base = inner_norm;
++        auto dash = inner_norm.find('-');
++        if (dash != std::string::npos) {
++          inner_base = inner_norm.substr(0, dash);
++        }
++        if (allowed_norm.count(inner_norm) == 0 &&
++            allowed_norm.count(inner_base) == 0) {
++          (*mask)[tid] = 0;
++        }
++        continue;
++      }
++      if (!allowlist::IsTokenAllowedByScriptMask(sym, script_mask)) {
++        (*mask)[tid] = 0;
++      }
++    }
++
++    allowlist_mask_cache_[allow_csv] = mask;
++    s->SetTokenMask(mask);
++  }
++
+   void PostInit() {
+     config_.feat_config.feature_dim = model_->FeatureDim();
+ 
+@@ -549,6 +660,10 @@ class OnlineRecognizerTransducerNeMoImpl : public OnlineRecognizerImpl {
+   std::unique_ptr<ssentencepiece::Ssentencepiece> bpe_encoder_;
+   std::unique_ptr<OnlineTransducerNeMoDecoder> decoder_;
+   Endpoint endpoint_;
++  mutable std::mutex allowlist_mask_mutex_;
++  mutable std::unordered_map<std::string,
++                             std::shared_ptr<const std::vector<uint8_t>>>
++      allowlist_mask_cache_;
+ };
+ 
+ }  // namespace sherpa_onnx
+diff --git a/sherpa-onnx/csrc/online-stream.cc b/sherpa-onnx/csrc/online-stream.cc
+index 35098ed..397d15e 100644
+--- a/sherpa-onnx/csrc/online-stream.cc
++++ b/sherpa-onnx/csrc/online-stream.cc
+@@ -49,6 +49,14 @@ class OnlineStream::Impl {
+     return vad_stream_state_.get();
+   }
+ 
++  void SetTokenMask(std::shared_ptr<const std::vector<uint8_t>> mask) {
++    token_mask_ = std::move(mask);
++  }
++
++  std::shared_ptr<const std::vector<uint8_t>> GetTokenMask() const {
++    return token_mask_;
++  }
++
+   void InputFinished() const {
+ #if SHERPA_ONNX_ENABLE_SPEAKER_DIARIZATION
+     if (diarization_stream_state_) {
+@@ -298,6 +306,7 @@ class OnlineStream::Impl {
+   std::unique_ptr<kaldi_decoder::FasterDecoder> faster_decoder_;
+   int32_t faster_decoder_processed_frames_ = 0;
+   std::shared_ptr<KaldiStreamState> kaldi_state_;
++  std::shared_ptr<const std::vector<uint8_t>> token_mask_;
+ };
+ 
+ OnlineStream::OnlineStream(const FeatureExtractorConfig &config /*= {}*/,
+@@ -493,6 +502,15 @@ VadStreamState *OnlineStream::GetVadStreamState() const {
+   return impl_->GetVadStreamState();
+ }
+ 
++void OnlineStream::SetTokenMask(
++    std::shared_ptr<const std::vector<uint8_t>> mask) {
++  impl_->SetTokenMask(std::move(mask));
++}
++
++std::shared_ptr<const std::vector<uint8_t>> OnlineStream::GetTokenMask() const {
++  return impl_->GetTokenMask();
++}
++
+ #if SHERPA_ONNX_ENABLE_SPEAKER_DIARIZATION
+ void OnlineStream::SetDiarizationStreamState(
+     std::unique_ptr<DiarizationStreamState> state) {
+diff --git a/sherpa-onnx/csrc/online-stream.h b/sherpa-onnx/csrc/online-stream.h
+index 68dc015..0e67720 100644
+--- a/sherpa-onnx/csrc/online-stream.h
++++ b/sherpa-onnx/csrc/online-stream.h
+@@ -169,6 +169,10 @@ class OnlineStream {
+   void SetVadStreamState(std::unique_ptr<VadStreamState> state);
+   VadStreamState *GetVadStreamState() const;
+ 
++  // Optional decode-time token mask (size == vocab_size; 1 = allowed, 0 = masked).
++  void SetTokenMask(std::shared_ptr<const std::vector<uint8_t>> mask);
++  std::shared_ptr<const std::vector<uint8_t>> GetTokenMask() const;
++
+  private:
+ #if SHERPA_ONNX_ENABLE_SPEAKER_DIARIZATION
+   friend class OnlineSpeakerDiarization;
+diff --git a/sherpa-onnx/csrc/online-transducer-greedy-search-nemo-decoder.cc b/sherpa-onnx/csrc/online-transducer-greedy-search-nemo-decoder.cc
+index 8c2884f..c7dd637 100644
+--- a/sherpa-onnx/csrc/online-transducer-greedy-search-nemo-decoder.cc
++++ b/sherpa-onnx/csrc/online-transducer-greedy-search-nemo-decoder.cc
+@@ -79,6 +79,18 @@ static void DecodeOne(const float *encoder_out, int32_t num_rows,
+         p_logit[blank_id] -= blank_penalty;
+       }
+ 
++      // Decode-time language allowlist token masking.
++      const auto token_mask = s->GetTokenMask();
++      if (token_mask != nullptr &&
++          static_cast<int32_t>(token_mask->size()) == vocab_size) {
++        const uint8_t *m = token_mask->data();
++        for (int32_t tid = 0; tid < vocab_size; ++tid) {
++          if (!m[tid] && tid != blank_id) {
++            p_logit[tid] = -1e30f;
++          }
++        }
++      }
++
+       int32_t y = MaxElementIndex(p_logit, vocab_size);
+ 
+       // Apply LogSoftmax and get log probability for selected token
+diff --git a/sherpa-onnx/csrc/online-transducer-modified-beam-search-nemo-decoder.cc b/sherpa-onnx/csrc/online-transducer-modified-beam-search-nemo-decoder.cc
+index 3582d59..88408cc 100644
+--- a/sherpa-onnx/csrc/online-transducer-modified-beam-search-nemo-decoder.cc
++++ b/sherpa-onnx/csrc/online-transducer-modified-beam-search-nemo-decoder.cc
+@@ -146,6 +146,18 @@ void DecodeOne(const float *encoder_out, int32_t num_rows, int32_t num_cols,
+         p_logit[blank_id] -= blank_penalty;
+       }
+ 
++      // Decode-time language allowlist token masking (before LogSoftmax).
++      const auto token_mask = s->GetTokenMask();
++      if (token_mask != nullptr &&
++          static_cast<int32_t>(token_mask->size()) == vocab_size) {
++        const uint8_t *m = token_mask->data();
++        for (int32_t tid = 0; tid < vocab_size; ++tid) {
++          if (!m[tid] && tid != blank_id) {
++            p_logit[tid] = -1e30f;
++          }
++        }
++      }
++
+       LogSoftmax(p_logit, vocab_size);
+ 
+       // Boost hotword continuations by their context-graph transition score
+diff --git a/sherpa-onnx/csrc/online-transducer-nemo-model.cc b/sherpa-onnx/csrc/online-transducer-nemo-model.cc
+index 746de98..f7505d8 100644
+--- a/sherpa-onnx/csrc/online-transducer-nemo-model.cc
++++ b/sherpa-onnx/csrc/online-transducer-nemo-model.cc
+@@ -179,7 +179,8 @@ class OnlineTransducerNeMoModel::Impl {
+ 
+   std::vector<Ort::Value> RunEncoder(
+       Ort::Value features, std::vector<Ort::Value> states,
+-      const std::vector<int64_t> &language_prompt_ids) {
++      const std::vector<int64_t> &language_prompt_ids,
++      const std::vector<float> &language_prompt_masks) {
+     Ort::Value &cache_last_channel = states[0];
+     Ort::Value &cache_last_time = states[1];
+     Ort::Value &cache_last_channel_len = states[2];
+@@ -206,19 +207,40 @@ class OnlineTransducerNeMoModel::Impl {
+     inputs.push_back(std::move(cache_last_time));
+     inputs.push_back(std::move(cache_last_channel_len));
+ 
+-    Ort::Value prompt_id_tensor{nullptr};
+-    if (is_multilingual_) {
++    Ort::Value prompt_tensor{nullptr};
++    if (is_multihot_) {
++      std::array<int64_t, 2> mask_shape{batch_size, num_prompts_};
++      prompt_tensor = Ort::Value::CreateTensor<float>(
++          allocator_, mask_shape.data(), mask_shape.size());
++      float *p_mask = prompt_tensor.GetTensorMutableData<float>();
++      size_t expected = static_cast<size_t>(batch_size) * num_prompts_;
++      if (language_prompt_masks.size() == expected) {
++        std::copy(language_prompt_masks.begin(), language_prompt_masks.end(),
++                  p_mask);
++      } else {
++        std::fill(p_mask, p_mask + expected, 0.0f);
++        for (int32_t b = 0; b < batch_size; ++b) {
++          int64_t pid = (b < static_cast<int32_t>(language_prompt_ids.size()))
++                            ? language_prompt_ids[b]
++                            : default_prompt_id_;
++          if (pid >= 0 && pid < num_prompts_) {
++            p_mask[b * num_prompts_ + pid] = 1.0f;
++          }
++        }
++      }
++      inputs.push_back(std::move(prompt_tensor));
++    } else if (is_multilingual_) {
+       std::array<int64_t, 1> prompt_id_shape{batch_size};
+-      prompt_id_tensor = Ort::Value::CreateTensor<int64_t>(
++      prompt_tensor = Ort::Value::CreateTensor<int64_t>(
+           allocator_, prompt_id_shape.data(), prompt_id_shape.size());
+-      int64_t *p_prompt_id = prompt_id_tensor.GetTensorMutableData<int64_t>();
++      int64_t *p_prompt_id = prompt_tensor.GetTensorMutableData<int64_t>();
+       if (static_cast<int32_t>(language_prompt_ids.size()) == batch_size) {
+         std::copy(language_prompt_ids.begin(), language_prompt_ids.end(),
+                   p_prompt_id);
+       } else {
+         std::fill(p_prompt_id, p_prompt_id + batch_size, default_prompt_id_);
+       }
+-      inputs.push_back(std::move(prompt_id_tensor));
++      inputs.push_back(std::move(prompt_tensor));
+     }
+ 
+     auto out = encoder_sess_->Run(
+@@ -319,6 +341,54 @@ class OnlineTransducerNeMoModel::Impl {
+ 
+   bool IsMultilingual() const { return is_multilingual_; }
+ 
++  bool HasMultiHotPrompt() const { return is_multihot_; }
++
++  int32_t NumPrompts() const { return num_prompts_; }
++
++  std::vector<float> BuildMultiHotPromptMask(
++      const std::string &allowed_csv) const {
++    std::vector<float> mask(num_prompts_, 0.0f);
++    if (!is_multilingual_ || allowed_csv.empty() || allowed_csv == "*") {
++      if (default_prompt_id_ >= 0 && default_prompt_id_ < num_prompts_) {
++        mask[default_prompt_id_] = 1.0f;
++      }
++      return mask;
++    }
++    std::vector<int64_t> ids;
++    size_t start = 0;
++    while (start <= allowed_csv.size()) {
++      size_t pos = allowed_csv.find(',', start);
++      std::string part = (pos == std::string::npos)
++                             ? allowed_csv.substr(start)
++                             : allowed_csv.substr(start, pos - start);
++      std::string norm = NormalizeLanguage(part);
++      if (norm == "*" || norm == "auto") {
++        ids.clear();
++        ids.push_back(default_prompt_id_);
++        break;
++      }
++      if (!norm.empty()) {
++        int64_t pid = GetLanguagePromptId(norm);
++        if (pid >= 0 && pid < num_prompts_ &&
++            std::find(ids.begin(), ids.end(), pid) == ids.end()) {
++          ids.push_back(pid);
++        }
++      }
++      if (pos == std::string::npos) break;
++      start = pos + 1;
++    }
++    if (ids.empty()) {
++      ids.push_back(default_prompt_id_);
++    }
++    float w = 1.0f / static_cast<float>(ids.size());
++    for (int64_t pid : ids) {
++      if (pid >= 0 && pid < num_prompts_) {
++        mask[pid] = w;
++      }
++    }
++    return mask;
++  }
++
+   int64_t GetLanguagePromptId(const std::string &language) const {
+     if (!is_multilingual_ || language.empty()) {
+       return default_prompt_id_;
+@@ -346,6 +416,17 @@ class OnlineTransducerNeMoModel::Impl {
+     return default_prompt_id_;
+   }
+ 
++  std::vector<std::string> GetSupportedLanguages() const {
++    std::vector<std::string> ans;
++    ans.reserve(ordered_prompt_ids_.size());
++    for (const auto &p : ordered_prompt_ids_) {
++      if (p.first != "auto") {
++        ans.push_back(p.first);
++      }
++    }
++    return ans;
++  }
++
+   int32_t VocabSize() const { return vocab_size_; }
+ 
+   OrtAllocator *Allocator() { return allocator_; }
+@@ -454,9 +535,21 @@ class OnlineTransducerNeMoModel::Impl {
+     GetOutputNames(encoder_sess_.get(), &encoder_output_names_,
+                    &encoder_output_names_ptr_);
+ 
+-    is_multilingual_ =
++    is_multihot_ =
+         std::find(encoder_input_names_.begin(), encoder_input_names_.end(),
+-                  "prompt_index") != encoder_input_names_.end();
++                  "prompt_mask") != encoder_input_names_.end();
++    is_multilingual_ =
++        is_multihot_ ||
++        (std::find(encoder_input_names_.begin(), encoder_input_names_.end(),
++                   "prompt_index") != encoder_input_names_.end());
++    if (is_multihot_) {
++      auto mask_shape = encoder_sess_->GetInputTypeInfo(5)
++                            .GetTensorTypeAndShapeInfo()
++                            .GetShape();
++      if (mask_shape.size() == 2 && mask_shape[1] > 0) {
++        num_prompts_ = static_cast<int32_t>(mask_shape[1]);
++      }
++    }
+ 
+     feat_dim_ = encoder_sess_->GetInputTypeInfo(0)
+                     .GetTensorTypeAndShapeInfo()
+@@ -664,6 +757,8 @@ class OnlineTransducerNeMoModel::Impl {
+   int32_t subsampling_factor_ = 8;
+   int32_t feat_dim_ = 80;
+   bool is_multilingual_ = false;
++  bool is_multihot_ = false;
++  int32_t num_prompts_ = 128;
+   int64_t default_prompt_id_ = kDefaultAutoPromptId;
+   std::unordered_map<std::string, int64_t> language_prompt_ids_;
+   std::vector<std::pair<std::string, int64_t>> ordered_prompt_ids_;
+@@ -702,9 +797,10 @@ OnlineTransducerNeMoModel::~OnlineTransducerNeMoModel() = default;
+ 
+ std::vector<Ort::Value> OnlineTransducerNeMoModel::RunEncoder(
+     Ort::Value features, std::vector<Ort::Value> states,
+-    const std::vector<int64_t> &language_prompt_ids) const {
++    const std::vector<int64_t> &language_prompt_ids,
++    const std::vector<float> &language_prompt_masks) const {
+   return impl_->RunEncoder(std::move(features), std::move(states),
+-                           language_prompt_ids);
++                           language_prompt_ids, language_prompt_masks);
+ }
+ 
+ std::pair<Ort::Value, std::vector<Ort::Value>>
+@@ -747,11 +843,29 @@ bool OnlineTransducerNeMoModel::IsMultilingual() const {
+   return impl_->IsMultilingual();
+ }
+ 
++bool OnlineTransducerNeMoModel::HasMultiHotPrompt() const {
++  return impl_->HasMultiHotPrompt();
++}
++
++int32_t OnlineTransducerNeMoModel::NumPrompts() const {
++  return impl_->NumPrompts();
++}
++
++std::vector<float> OnlineTransducerNeMoModel::BuildMultiHotPromptMask(
++    const std::string &allowed_csv) const {
++  return impl_->BuildMultiHotPromptMask(allowed_csv);
++}
++
+ int64_t OnlineTransducerNeMoModel::GetLanguagePromptId(
+     const std::string &language) const {
+   return impl_->GetLanguagePromptId(language);
+ }
+ 
++std::vector<std::string> OnlineTransducerNeMoModel::GetSupportedLanguages()
++    const {
++  return impl_->GetSupportedLanguages();
++}
++
+ OrtAllocator *OnlineTransducerNeMoModel::Allocator() const {
+   return impl_->Allocator();
+ }
+diff --git a/sherpa-onnx/csrc/online-transducer-nemo-model.h b/sherpa-onnx/csrc/online-transducer-nemo-model.h
+index 183364b..beab310 100644
+--- a/sherpa-onnx/csrc/online-transducer-nemo-model.h
++++ b/sherpa-onnx/csrc/online-transducer-nemo-model.h
+@@ -54,7 +54,8 @@ class OnlineTransducerNeMoModel {
+    */
+   std::vector<Ort::Value> RunEncoder(
+       Ort::Value features, std::vector<Ort::Value> states,  // NOLINT
+-      const std::vector<int64_t> &language_prompt_ids = {}) const;
++      const std::vector<int64_t> &language_prompt_ids = {},
++      const std::vector<float> &language_prompt_masks = {}) const;
+ 
+   /** Run the decoder network.
+    *
+@@ -105,8 +106,21 @@ class OnlineTransducerNeMoModel {
+ 
+   bool IsMultilingual() const;
+ 
++  bool HasMultiHotPrompt() const;
++
++  int32_t NumPrompts() const;
++
+   int64_t GetLanguagePromptId(const std::string &language) const;
+ 
++  // Build an L1-normalized multi-hot prompt mask of length NumPrompts() from a
++  // comma-separated list of BCP-47 locales (e.g. "ja-JP,en-US" or "auto").
++  std::vector<float> BuildMultiHotPromptMask(
++      const std::string &allowed_csv) const;
++
++  // Returns the ordered list of language locales declared in ONNX metadata
++  // ("prompt_dictionary"), excluding "auto".
++  std::vector<std::string> GetSupportedLanguages() const;
++
+   /** Return an allocator for allocating memory
+    */
+   OrtAllocator *Allocator() const;
+diff --git a/sherpa-onnx/csrc/provider.cc b/sherpa-onnx/csrc/provider.cc
+index bc83dce..2fa4508 100644
+--- a/sherpa-onnx/csrc/provider.cc
++++ b/sherpa-onnx/csrc/provider.cc
+@@ -33,6 +33,8 @@ Provider StringToProvider(std::string s) {
+     return Provider::kSpacemiT;
+   } else if (s == "openvino") {
+     return Provider::kOpenVINO;
++  } else if (s == "qnn" || s == "qnn-htp") {
++    return Provider::kQNN;
+   } else {
+     SHERPA_ONNX_LOGE("Unsupported string: %s. Fallback to cpu", s.c_str());
+     return Provider::kCPU;
+diff --git a/sherpa-onnx/csrc/provider.h b/sherpa-onnx/csrc/provider.h
+index 9cd468e..94e8dca 100644
+--- a/sherpa-onnx/csrc/provider.h
++++ b/sherpa-onnx/csrc/provider.h
+@@ -24,6 +24,7 @@ enum class Provider : std::uint8_t {
+   kDirectML = 6,  // DmlExecutionProvider
+   kSpacemiT = 7,  // SpacemiTExecutionProvider
+   kOpenVINO = 8,  // OpenVINOExecutionProvider
++  kQNN = 9,       // QNNExecutionProvider (Qualcomm Hexagon HTP NPU)
+ };
+ 
+ /**
+diff --git a/sherpa-onnx/csrc/qwen-asr-tokenizer.h b/sherpa-onnx/csrc/qwen-asr-tokenizer.h
+index 0581deb..77c5bf3 100644
+--- a/sherpa-onnx/csrc/qwen-asr-tokenizer.h
++++ b/sherpa-onnx/csrc/qwen-asr-tokenizer.h
+@@ -31,6 +31,7 @@ class QwenAsrTokenizer {
+   int64_t GetEosTokenId() const { return eos_token_id_; }
+   int64_t GetPadTokenId() const { return pad_token_id_; }
+   int64_t GetImEndTokenId() const { return im_end_token_id_; }
++  int32_t VocabSize() const { return static_cast<int32_t>(id2token_.size()); }
+ 
+  private:
+   void Init(const std::string &tokenizer_dir);
+diff --git a/sherpa-onnx/csrc/session.cc b/sherpa-onnx/csrc/session.cc
+index 902d5f2..c28d125 100644
+--- a/sherpa-onnx/csrc/session.cc
++++ b/sherpa-onnx/csrc/session.cc
+@@ -858,6 +858,48 @@ Ort::SessionOptions GetSessionOptionsImpl(
+ #endif
+       break;
+     }
++    case Provider::kQNN: {
++      if (std::find(available_providers.begin(), available_providers.end(),
++                    "QNNExecutionProvider") == available_providers.end()) {
++        SHERPA_ONNX_LOGE(
++            "QNNExecutionProvider is not available in this onnxruntime build. "
++            "Available providers: %s. Fallback to cpu!",
++            os.str().c_str());
++        break;
++      }
++
++      std::unordered_map<std::string, std::string> provider_options(config);
++      provider_options.erase("DEBUG");
++      if (provider_options.find("backend_path") == provider_options.end()) {
++        provider_options.emplace("backend_path", "libQnnHtp.so");
++      }
++      if (provider_options.find("htp_performance_mode") ==
++          provider_options.end()) {
++        provider_options.emplace("htp_performance_mode", "burst");
++      }
++      if (provider_options.find("enable_htp_fp16_precision") ==
++          provider_options.end()) {
++        provider_options.emplace("enable_htp_fp16_precision", "1");
++      }
++      if (provider_options.find("htp_graph_finalization_optimization_mode") ==
++          provider_options.end()) {
++        provider_options.emplace("htp_graph_finalization_optimization_mode",
++                                 "3");
++      }
++
++      try {
++        sess_opts.AppendExecutionProvider("QNN", provider_options);
++        SHERPA_ONNX_LOGE(
++            "Enabled Qualcomm QNNExecutionProvider (backend=%s, perf=%s)",
++            provider_options["backend_path"].c_str(),
++            provider_options["htp_performance_mode"].c_str());
++      } catch (const std::exception &e) {
++        SHERPA_ONNX_LOGE(
++            "Failed to enable QNNExecutionProvider: %s. Fallback to cpu!",
++            e.what());
++      }
++      break;
++    }
+   }
+   return sess_opts;
+ }
+@@ -885,7 +927,9 @@ Ort::SessionOptions GetSessionOptions(const OnlineModelConfig &config,
+   // compute and is the graph that benefits from NPU acceleration.
+   std::string provider_name = config.provider_config.provider.substr(
+       0, config.provider_config.provider.find(':'));
+-  if (ToLowerAscii(provider_name) == "openvino" &&
++  std::string lower_prov = ToLowerAscii(provider_name);
++  if ((lower_prov == "openvino" || lower_prov == "qnn" ||
++       lower_prov == "qnn-htp") &&
+       (model_type == "decoder" || model_type == "joiner")) {
+     return GetSessionOptionsImpl(config.num_threads, "cpu",
+                                  &config.provider_config);

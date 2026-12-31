@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Android Nemotron ASR</string>
+    <string name="tab_studio">ASR Studio</string>
+    <string name="tab_about">About</string>
+</resources>

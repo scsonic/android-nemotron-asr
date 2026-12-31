@@ -1,0 +1,912 @@
+{
+  "nemotron_3_5_single_pass": {
+    "measurementType": "MEASURED_MACOS_ARM64_M5_PRO",
+    "modelKey": "nemotron_3_5_single_pass",
+    "modelName": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+    "supportsNativeStreaming": true,
+    "hotwordMechanism": "decoder_context_graph_fst",
+    "decodingMethod": "modified_beam_search",
+    "allowlistStrategy": "single_pass",
+    "supportedLanguageCount": 40,
+    "modelLoadTimeMs": 2180.18,
+    "peakRssMB": 1033.17,
+    "latency": {
+      "firstPartialP50Ms": 190.74,
+      "firstPartialP95Ms": 537.69,
+      "finalP50Ms": 1482.86,
+      "finalP95Ms": 1808.11,
+      "meanRtf": 0.3046,
+      "p95Rtf": 0.36
+    },
+    "apiValidation": {
+      "emptyAllowlistRejected": true,
+      "emptyAllowlistCode": "EMPTY_ALLOWLIST",
+      "unsupportedLangRejected": true,
+      "unsupportedLangCode": "UNSUPPORTED_LANGUAGE",
+      "zhTwRejectedAsUnsupported": true
+    },
+    "singleLanguageEval": [
+      {
+        "id": "single_en_us_01",
+        "lang": "en-US",
+        "metric": "WER",
+        "autoRate": 0.0,
+        "allowlistRate": 0.0,
+        "autoText": "The offline speech recognition engine runs completely on device without internet access",
+        "allowlistText": "The offline speech recognition engine runs completely on device without internet access",
+        "autoDetectedLang": ""
+      },
+      {
+        "id": "single_ja_jp_01",
+        "lang": "ja-JP",
+        "metric": "CER",
+        "autoRate": 0.0,
+        "allowlistRate": 0.0,
+        "autoText": "明日の会議は午前十時から東京オフィスで始まります",
+        "allowlistText": "明日の会議は午前十時から東京オフィスで始まります",
+        "autoDetectedLang": ""
+      },
+      {
+        "id": "single_zh_cn_01",
+        "lang": "zh-CN",
+        "metric": "CER",
+        "autoRate": 0.0,
+        "allowlistRate": 0.0,
+        "autoText": "今天的离线语音识别测试在本地设备上运行非常流畅",
+        "allowlistText": "今天的离线语音识别测试在本地设备上运行非常流畅",
+        "autoDetectedLang": ""
+      },
+      {
+        "id": "single_de_de_01",
+        "lang": "de-DE",
+        "metric": "WER",
+        "autoRate": 0.0,
+        "allowlistRate": 0.0,
+        "autoText": "Guten Morgen, die Spracherkennung funktioniert vollständig offline auf dem Gerät",
+        "allowlistText": "Guten Morgen, die Spracherkennung funktioniert vollständig offline auf dem Gerät",
+        "autoDetectedLang": ""
+      },
+      {
+        "id": "single_fr_fr_01",
+        "lang": "fr-FR",
+        "metric": "WER",
+        "autoRate": 0.0,
+        "allowlistRate": 0.0,
+        "autoText": "Bonjour, le système de reconnaissance vocale fonctionne hors ligne",
+        "allowlistText": "Bonjour, le système de reconnaissance vocale fonctionne hors ligne",
+        "autoDetectedLang": ""
+      },
+      {
+        "id": "single_ko_kr_01",
+        "lang": "ko-KR",
+        "metric": "CER",
+        "autoRate": 0.0769,
+        "allowlistRate": 0.0769,
+        "autoText": "안녕하세요. 오늘 오프라인 음성 인식 테스트를 시작하기 했습니다.",
+        "allowlistText": "안녕하세요. 오늘 오프라인 음성 인식 테스트를 시작하기 했습니다.",
+        "autoDetectedLang": "ko-KR"
+      },
+      {
+        "id": "single_es_es_01",
+        "lang": "es-ES",
+        "metric": "WER",
+        "autoRate": 0.0,
+        "allowlistRate": 0.0,
+        "autoText": "Buenos días, el reconocimiento de voz funciona completamente sin conexión",
+        "allowlistText": "Buenos días, el reconocimiento de voz funciona completamente sin conexión",
+        "autoDetectedLang": ""
+      },
+      {
+        "id": "single_ru_ru_01",
+        "lang": "ru-RU",
+        "metric": "WER",
+        "autoRate": 0.0,
+        "allowlistRate": 0.0,
+        "autoText": "Доброе утро, система распознавания речи работает полностью автономно",
+        "allowlistText": "Доброе утро, система распознавания речи работает полностью автономно",
+        "autoDetectedLang": ""
+      }
+    ],
+    "codeSwitchingEval": [
+      {
+        "id": "cs_ja_en_01",
+        "expectedTerms": [
+          "Docker",
+          "Kubernetes",
+          "API"
+        ],
+        "autoRetention": 0.0,
+        "allowlistRetention": 0.0,
+        "autoText": "今日は Kuberne",
+        "allowlistText": "今日は Kuberne"
+      },
+      {
+        "id": "cs_en_ja_02",
+        "expectedTerms": [
+          "pull request",
+          "ミーティング"
+        ],
+        "autoRetention": 1.0,
+        "allowlistRetention": 1.0,
+        "autoText": "Please check the pull requestミーティングに参加してください",
+        "allowlistText": "Please check the pull requestミーティングに参加してください"
+      },
+      {
+        "id": "cs_zh_en_01",
+        "expectedTerms": [
+          "Python",
+          "ONNX",
+          "Runtime"
+        ],
+        "autoRetention": 0.3333,
+        "allowlistRetention": 0.3333,
+        "autoText": "我们今天要用x runtime 来部署这个模型",
+        "allowlistText": "我们今天要用x runtime 来部署这个模型"
+      }
+    ],
+    "outOfAllowlistEval": [
+      {
+        "id": "single_de_de_01",
+        "spokenLang": "de-DE",
+        "allowlist": [
+          "ja-JP",
+          "en-US"
+        ],
+        "outputText": "Guten Morgen, die Spracherkennung funktioniert vollständig offline auf dem Gerät",
+        "detectedLang": "",
+        "outputScripts": [
+          "Latin"
+        ],
+        "disallowedScriptLeaked": false,
+        "disallowedLangTagLeaked": false
+      },
+      {
+        "id": "single_fr_fr_01",
+        "spokenLang": "fr-FR",
+        "allowlist": [
+          "ja-JP",
+          "en-US"
+        ],
+        "outputText": "Bonjour, le système de reconnaissance vocale fonctionne hors ligne",
+        "detectedLang": "",
+        "outputScripts": [
+          "Latin"
+        ],
+        "disallowedScriptLeaked": false,
+        "disallowedLangTagLeaked": false
+      },
+      {
+        "id": "single_ko_kr_01",
+        "spokenLang": "ko-KR",
+        "allowlist": [
+          "ja-JP",
+          "en-US"
+        ],
+        "outputText": "",
+        "detectedLang": "",
+        "outputScripts": [],
+        "disallowedScriptLeaked": false,
+        "disallowedLangTagLeaked": false
+      },
+      {
+        "id": "single_ru_ru_01",
+        "spokenLang": "ru-RU",
+        "allowlist": [
+          "ja-JP",
+          "en-US"
+        ],
+        "outputText": "syma reci",
+        "detectedLang": "",
+        "outputScripts": [
+          "Latin"
+        ],
+        "disallowedScriptLeaked": false,
+        "disallowedLangTagLeaked": false
+      }
+    ],
+    "hotwordEval": {
+      "hitRateWithoutHotwords": 0.0,
+      "hitRateWithHotwords": 0.1429,
+      "falsePositiveRate": 0.0,
+      "positiveDetails": [
+        {
+          "id": "hw_en_01",
+          "hotwords": [
+            "NexRetail",
+            "Qwen",
+            "FastConformer"
+          ],
+          "withoutHotwordsText": "Please open anyx retail and check the Quinn audio pipeline with fast conformer",
+          "withHotwordsText": "Please open anyx retail and check the Quinn audio pipeline with fastconformer",
+          "hitsWithout": 0,
+          "hitsWith": 1
+        },
+        {
+          "id": "hw_ja_en_01",
+          "hotwords": [
+            "NexRetail",
+            "AetherPay"
+          ],
+          "withoutHotwordsText": "Any X retail Etherペ",
+          "withHotwordsText": "Any X retail Etherペ",
+          "hitsWithout": 0,
+          "hitsWith": 0
+        },
+        {
+          "id": "hw_zh_en_01",
+          "hotwords": [
+            "NexRetail",
+            "Qwen"
+          ],
+          "withoutHotwordsText": "请确认 NEX retail, 系统里的一模块已经启动",
+          "withHotwordsText": "请确认 NEX retail, 系统里的一模块已经启动",
+          "hitsWithout": 0,
+          "hitsWith": 0
+        }
+      ],
+      "negativeDetails": [
+        {
+          "id": "hw_neg_en_01",
+          "confusers": [
+            "NexRetail",
+            "Qwen",
+            "FastConformer",
+            "AetherPay"
+          ],
+          "outputText": "The queen went to the next retail store to pay for a fast train ticket",
+          "falsePositives": 0
+        },
+        {
+          "id": "hw_neg_ja_01",
+          "confusers": [
+            "NexRetail",
+            "Qwen",
+            "AetherPay"
+          ],
+          "outputText": "次の駅で降りて近くの店で買い物をします",
+          "falsePositives": 0
+        }
+      ]
+    },
+    "dynamicSwitchEval": [
+      {
+        "step": 1,
+        "allowlist": [
+          "ja-JP"
+        ],
+        "text": "明日の会議は午前十時から東京オフィスで始まります"
+      },
+      {
+        "step": 2,
+        "allowlist": [
+          "de-DE"
+        ],
+        "text": "Guten Morgen, die Spracherkennung funktioniert vollständig offline auf dem Gerät"
+      },
+      {
+        "step": 3,
+        "allowlist": [
+          "*"
+        ],
+        "text": "The offline speech recognition engine runs completely on device without internet access"
+      }
+    ],
+    "silenceEdgeCase": {
+      "text": "",
+      "detectedLang": "en-US"
+    }
+  },
+  "nemotron_3_5_multi_prompt": {
+    "measurementType": "MEASURED_MACOS_ARM64_M5_PRO",
+    "modelKey": "nemotron_3_5_multi_prompt",
+    "modelName": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+    "supportsNativeStreaming": true,
+    "hotwordMechanism": "decoder_context_graph_fst",
+    "decodingMethod": "modified_beam_search",
+    "allowlistStrategy": "multi_prompt",
+    "supportedLanguageCount": 40,
+    "modelLoadTimeMs": 2263.77,
+    "peakRssMB": 1027.55,
+    "latency": {
+      "firstPartialP50Ms": 194.98,
+      "firstPartialP95Ms": 600.9,
+      "finalP50Ms": 1497.18,
+      "finalP95Ms": 2462.45,
+      "meanRtf": 0.3329,
+      "p95Rtf": 0.44
+    },
+    "apiValidation": {
+      "emptyAllowlistRejected": true,
+      "emptyAllowlistCode": "EMPTY_ALLOWLIST",
+      "unsupportedLangRejected": true,
+      "unsupportedLangCode": "UNSUPPORTED_LANGUAGE",
+      "zhTwRejectedAsUnsupported": true
+    },
+    "singleLanguageEval": [
+      {
+        "id": "single_en_us_01",
+        "lang": "en-US",
+        "metric": "WER",
+        "autoRate": 0.0,
+        "allowlistRate": 0.0,
+        "autoText": "The offline speech recognition engine runs completely on device without internet access",
+        "allowlistText": "The offline speech recognition engine runs completely on device without internet access",
+        "autoDetectedLang": ""
+      },
+      {
+        "id": "single_ja_jp_01",
+        "lang": "ja-JP",
+        "metric": "CER",
+        "autoRate": 0.0,
+        "allowlistRate": 0.0,
+        "autoText": "明日の会議は午前十時から東京オフィスで始まります",
+        "allowlistText": "明日の会議は午前十時から東京オフィスで始まります",
+        "autoDetectedLang": ""
+      },
+      {
+        "id": "single_zh_cn_01",
+        "lang": "zh-CN",
+        "metric": "CER",
+        "autoRate": 0.0,
+        "allowlistRate": 0.0,
+        "autoText": "今天的离线语音识别测试在本地设备上运行非常流畅",
+        "allowlistText": "今天的离线语音识别测试在本地设备上运行非常流畅",
+        "autoDetectedLang": ""
+      },
+      {
+        "id": "single_de_de_01",
+        "lang": "de-DE",
+        "metric": "WER",
+        "autoRate": 0.0,
+        "allowlistRate": 0.0,
+        "autoText": "Guten Morgen, die Spracherkennung funktioniert vollständig offline auf dem Gerät",
+        "allowlistText": "Guten Morgen, die Spracherkennung funktioniert vollständig offline auf dem Gerät",
+        "autoDetectedLang": ""
+      },
+      {
+        "id": "single_fr_fr_01",
+        "lang": "fr-FR",
+        "metric": "WER",
+        "autoRate": 0.0,
+        "allowlistRate": 0.0,
+        "autoText": "Bonjour, le système de reconnaissance vocale fonctionne hors ligne",
+        "allowlistText": "Bonjour, le système de reconnaissance vocale fonctionne hors ligne",
+        "autoDetectedLang": ""
+      },
+      {
+        "id": "single_ko_kr_01",
+        "lang": "ko-KR",
+        "metric": "CER",
+        "autoRate": 0.0769,
+        "allowlistRate": 0.0769,
+        "autoText": "안녕하세요. 오늘 오프라인 음성 인식 테스트를 시작하기 했습니다.",
+        "allowlistText": "안녕하세요. 오늘 오프라인 음성 인식 테스트를 시작하기 했습니다.",
+        "autoDetectedLang": "ko-KR"
+      },
+      {
+        "id": "single_es_es_01",
+        "lang": "es-ES",
+        "metric": "WER",
+        "autoRate": 0.0,
+        "allowlistRate": 0.0,
+        "autoText": "Buenos días, el reconocimiento de voz funciona completamente sin conexión",
+        "allowlistText": "Buenos días, el reconocimiento de voz funciona completamente sin conexión",
+        "autoDetectedLang": ""
+      },
+      {
+        "id": "single_ru_ru_01",
+        "lang": "ru-RU",
+        "metric": "WER",
+        "autoRate": 0.0,
+        "allowlistRate": 0.0,
+        "autoText": "Доброе утро, система распознавания речи работает полностью автономно",
+        "allowlistText": "Доброе утро, система распознавания речи работает полностью автономно",
+        "autoDetectedLang": ""
+      }
+    ],
+    "codeSwitchingEval": [
+      {
+        "id": "cs_ja_en_01",
+        "expectedTerms": [
+          "Docker",
+          "Kubernetes",
+          "API"
+        ],
+        "autoRetention": 0.0,
+        "allowlistRetention": 0.0,
+        "autoText": "今日は Kuberne",
+        "allowlistText": "今日は"
+      },
+      {
+        "id": "cs_en_ja_02",
+        "expectedTerms": [
+          "pull request",
+          "ミーティング"
+        ],
+        "autoRetention": 1.0,
+        "allowlistRetention": 0.5,
+        "autoText": "Please check the pull requestミーティングに参加してください",
+        "allowlistText": "Please check the pull request."
+      },
+      {
+        "id": "cs_zh_en_01",
+        "expectedTerms": [
+          "Python",
+          "ONNX",
+          "Runtime"
+        ],
+        "autoRetention": 0.3333,
+        "allowlistRetention": 0.0,
+        "autoText": "我们今天要用x runtime 来部署这个模型",
+        "allowlistText": "我们今天要用xR 来部署这个模型"
+      }
+    ],
+    "outOfAllowlistEval": [
+      {
+        "id": "single_de_de_01",
+        "spokenLang": "de-DE",
+        "allowlist": [
+          "ja-JP",
+          "en-US"
+        ],
+        "outputText": "",
+        "detectedLang": "ja-JP",
+        "outputScripts": [],
+        "disallowedScriptLeaked": false,
+        "disallowedLangTagLeaked": false
+      },
+      {
+        "id": "single_fr_fr_01",
+        "spokenLang": "fr-FR",
+        "allowlist": [
+          "ja-JP",
+          "en-US"
+        ],
+        "outputText": "",
+        "detectedLang": "ja-JP",
+        "outputScripts": [],
+        "disallowedScriptLeaked": false,
+        "disallowedLangTagLeaked": false
+      },
+      {
+        "id": "single_ko_kr_01",
+        "spokenLang": "ko-KR",
+        "allowlist": [
+          "ja-JP",
+          "en-US"
+        ],
+        "outputText": "",
+        "detectedLang": "ja-JP",
+        "outputScripts": [],
+        "disallowedScriptLeaked": false,
+        "disallowedLangTagLeaked": false
+      },
+      {
+        "id": "single_ru_ru_01",
+        "spokenLang": "ru-RU",
+        "allowlist": [
+          "ja-JP",
+          "en-US"
+        ],
+        "outputText": "",
+        "detectedLang": "ja-JP",
+        "outputScripts": [],
+        "disallowedScriptLeaked": false,
+        "disallowedLangTagLeaked": false
+      }
+    ],
+    "hotwordEval": {
+      "hitRateWithoutHotwords": 0.0,
+      "hitRateWithHotwords": 0.1429,
+      "falsePositiveRate": 0.0,
+      "positiveDetails": [
+        {
+          "id": "hw_en_01",
+          "hotwords": [
+            "NexRetail",
+            "Qwen",
+            "FastConformer"
+          ],
+          "withoutHotwordsText": "Please open anyx retail and check the Quinn audio pipeline with fast conformer",
+          "withHotwordsText": "Please open anyx retail and check the Quinn audio pipeline with fastconformer",
+          "hitsWithout": 0,
+          "hitsWith": 1
+        },
+        {
+          "id": "hw_ja_en_01",
+          "hotwords": [
+            "NexRetail",
+            "AetherPay"
+          ],
+          "withoutHotwordsText": "NEX retail",
+          "withHotwordsText": "NEX retail",
+          "hitsWithout": 0,
+          "hitsWith": 0
+        },
+        {
+          "id": "hw_zh_en_01",
+          "hotwords": [
+            "NexRetail",
+            "Qwen"
+          ],
+          "withoutHotwordsText": "请确认系统里的一模块已经启动",
+          "withHotwordsText": "请确认系统里的一模块已经启动",
+          "hitsWithout": 0,
+          "hitsWith": 0
+        }
+      ],
+      "negativeDetails": [
+        {
+          "id": "hw_neg_en_01",
+          "confusers": [
+            "NexRetail",
+            "Qwen",
+            "FastConformer",
+            "AetherPay"
+          ],
+          "outputText": "The queen went to the next retail store to pay for a fast train ticket",
+          "falsePositives": 0
+        },
+        {
+          "id": "hw_neg_ja_01",
+          "confusers": [
+            "NexRetail",
+            "Qwen",
+            "AetherPay"
+          ],
+          "outputText": "次の駅で降りて近くの店で買い物をします",
+          "falsePositives": 0
+        }
+      ]
+    },
+    "dynamicSwitchEval": [
+      {
+        "step": 1,
+        "allowlist": [
+          "ja-JP"
+        ],
+        "text": "明日の会議は午前十時から東京オフィスで始まります"
+      },
+      {
+        "step": 2,
+        "allowlist": [
+          "de-DE"
+        ],
+        "text": "Guten Morgen, die Spracherkennung funktioniert vollständig offline auf dem Gerät"
+      },
+      {
+        "step": 3,
+        "allowlist": [
+          "*"
+        ],
+        "text": "The offline speech recognition engine runs completely on device without internet access"
+      }
+    ],
+    "silenceEdgeCase": {
+      "text": "",
+      "detectedLang": "en-US"
+    }
+  },
+  "qwen3_asr_0_6b": {
+    "measurementType": "MEASURED_MACOS_ARM64_M5_PRO",
+    "modelKey": "qwen3_asr_0_6b",
+    "modelName": "Qwen/Qwen3-ASR-0.6B",
+    "supportsNativeStreaming": false,
+    "hotwordMechanism": "system_prompt_context_biasing",
+    "decodingMethod": "modified_beam_search",
+    "allowlistStrategy": "single_pass",
+    "supportedLanguageCount": 34,
+    "modelLoadTimeMs": 1639.88,
+    "peakRssMB": 1541.92,
+    "latency": {
+      "firstPartialP50Ms": 1343.89,
+      "firstPartialP95Ms": 2795.94,
+      "finalP50Ms": 1343.89,
+      "finalP95Ms": 2795.94,
+      "meanRtf": 0.296,
+      "p95Rtf": 0.61
+    },
+    "apiValidation": {
+      "emptyAllowlistRejected": true,
+      "emptyAllowlistCode": "EMPTY_ALLOWLIST",
+      "unsupportedLangRejected": true,
+      "unsupportedLangCode": "UNSUPPORTED_LANGUAGE"
+    },
+    "singleLanguageEval": [
+      {
+        "id": "single_en_us_01",
+        "lang": "en-US",
+        "metric": "WER",
+        "autoRate": 0.0,
+        "allowlistRate": 0.0,
+        "autoText": "The offline speech recognition engine runs completely on device without internet access.",
+        "allowlistText": "The offline speech recognition engine runs completely on device without internet access.",
+        "autoDetectedLang": "en-US"
+      },
+      {
+        "id": "single_ja_jp_01",
+        "lang": "ja-JP",
+        "metric": "CER",
+        "autoRate": 0.0833,
+        "allowlistRate": 0.0,
+        "autoText": "明日の会議は午前10時から東京オフィスで始まります。",
+        "allowlistText": "明日の会議は午前十時から東京オフィスで始まります。",
+        "autoDetectedLang": "ja-JP"
+      },
+      {
+        "id": "single_zh_cn_01",
+        "lang": "zh-CN",
+        "metric": "CER",
+        "autoRate": 0.0,
+        "allowlistRate": 0.0,
+        "autoText": "今天的离线语音识别测试在本地设备上运行非常流畅。",
+        "allowlistText": "今天的离线语音识别测试在本地设备上运行非常流畅。",
+        "autoDetectedLang": "zh-CN"
+      },
+      {
+        "id": "single_zh_tw_01",
+        "lang": "zh-TW",
+        "metric": "CER",
+        "autoRate": 0.375,
+        "allowlistRate": 0.375,
+        "autoText": "今天下午三点，我们在台北办公室讨论新产品的测试进度。",
+        "allowlistText": "今天下午三点，我们在台北办公室讨论新产品的测试进度。",
+        "autoDetectedLang": "zh-CN"
+      },
+      {
+        "id": "single_de_de_01",
+        "lang": "de-DE",
+        "metric": "WER",
+        "autoRate": 0.0,
+        "allowlistRate": 0.0,
+        "autoText": "Guten Morgen, die Spracherkennung funktioniert vollständig offline auf dem Gerät.",
+        "allowlistText": "Guten Morgen, die Spracherkennung funktioniert vollständig offline auf dem Gerät.",
+        "autoDetectedLang": "de-DE"
+      },
+      {
+        "id": "single_fr_fr_01",
+        "lang": "fr-FR",
+        "metric": "WER",
+        "autoRate": 0.1111,
+        "allowlistRate": 0.1111,
+        "autoText": "Bonjour, le système de reconnaissance vocale fonctionne en ligne.",
+        "allowlistText": "Bonjour, le système de reconnaissance vocale fonctionne en ligne.",
+        "autoDetectedLang": "fr-FR"
+      },
+      {
+        "id": "single_ko_kr_01",
+        "lang": "ko-KR",
+        "metric": "CER",
+        "autoRate": 0.0,
+        "allowlistRate": 0.0,
+        "autoText": "안녕하세요. 오늘 오프라인 음성 인식 테스트를 시작하겠습니다.",
+        "allowlistText": "안녕하세요 오늘 오프라인 음성 인식 테스트를 시작하겠습니다.",
+        "autoDetectedLang": "ko-KR"
+      },
+      {
+        "id": "single_es_es_01",
+        "lang": "es-ES",
+        "metric": "WER",
+        "autoRate": 0.0,
+        "allowlistRate": 0.0,
+        "autoText": "Buenos días. El reconocimiento de voz funciona completamente sin conexión.",
+        "allowlistText": "Buenos días. El reconocimiento de voz funciona completamente sin conexión.",
+        "autoDetectedLang": "es-ES"
+      },
+      {
+        "id": "single_ru_ru_01",
+        "lang": "ru-RU",
+        "metric": "WER",
+        "autoRate": 0.0,
+        "allowlistRate": 0.0,
+        "autoText": "Доброе утро. Система распознавания речи работает полностью автономно.",
+        "allowlistText": "Доброе утро. Система распознавания речи работает полностью автономно.",
+        "autoDetectedLang": "ru-RU"
+      }
+    ],
+    "codeSwitchingEval": [
+      {
+        "id": "cs_ja_en_01",
+        "expectedTerms": [
+          "Docker",
+          "Kubernetes",
+          "API"
+        ],
+        "autoRetention": 1.0,
+        "allowlistRetention": 1.0,
+        "autoText": "今日は Dockerと Kubernetes を使って API をデプロイします。",
+        "allowlistText": "今日は Dockerと Kubernetes を使って API をデプロイします。"
+      },
+      {
+        "id": "cs_en_ja_02",
+        "expectedTerms": [
+          "pull request",
+          "ミーティング"
+        ],
+        "autoRetention": 1.0,
+        "allowlistRetention": 1.0,
+        "autoText": "Please check the pull request. それから明日のミーティングに参加してください。",
+        "allowlistText": "Please check the pull request. それから明日のミーティングに参加してください。"
+      },
+      {
+        "id": "cs_zh_en_01",
+        "expectedTerms": [
+          "Python",
+          "ONNX",
+          "Runtime"
+        ],
+        "autoRetention": 0.6667,
+        "allowlistRetention": 0.6667,
+        "autoText": "我们今天要用 Python 和 O N N X Runtime 来部署这个模型。",
+        "allowlistText": "我们今天要用 Python 和 O N N X Runtime 来部署这个模型。"
+      },
+      {
+        "id": "cs_zhtw_en_01",
+        "expectedTerms": [
+          "Android",
+          "Gradle"
+        ],
+        "autoRetention": 1.0,
+        "allowlistRetention": 1.0,
+        "autoText": "请帮我把 Android 的 Gradle 设置更新到最新版本。",
+        "allowlistText": "请帮我把 Android 的 Gradle 设置更新到最新版本。"
+      }
+    ],
+    "outOfAllowlistEval": [
+      {
+        "id": "single_de_de_01",
+        "spokenLang": "de-DE",
+        "allowlist": [
+          "ja-JP",
+          "en-US"
+        ],
+        "outputText": "Good morning. The scratch acknowledgment functions fully offline on the Gerät.",
+        "detectedLang": "en-US",
+        "outputScripts": [
+          "Latin"
+        ],
+        "disallowedScriptLeaked": false,
+        "disallowedLangTagLeaked": false
+      },
+      {
+        "id": "single_fr_fr_01",
+        "spokenLang": "fr-FR",
+        "allowlist": [
+          "ja-JP",
+          "en-US"
+        ],
+        "outputText": "Bonjour, le système de reconnaissance vocale fonctionne en ligne.",
+        "detectedLang": "en-US",
+        "outputScripts": [
+          "Latin"
+        ],
+        "disallowedScriptLeaked": false,
+        "disallowedLangTagLeaked": false
+      },
+      {
+        "id": "single_ko_kr_01",
+        "spokenLang": "ko-KR",
+        "allowlist": [
+          "ja-JP",
+          "en-US"
+        ],
+        "outputText": "こんにちは。今日、オフライン 음声インシートースプルを始行します。",
+        "detectedLang": "ja-JP",
+        "outputScripts": [
+          "Han",
+          "Hangul",
+          "Hiragana",
+          "Katakana"
+        ],
+        "disallowedScriptLeaked": true,
+        "disallowedLangTagLeaked": false
+      },
+      {
+        "id": "single_ru_ru_01",
+        "spokenLang": "ru-RU",
+        "allowlist": [
+          "ja-JP",
+          "en-US"
+        ],
+        "outputText": "Dobrej utro, systema raspoznawania rechy roboty jest północy autonomiczna.",
+        "detectedLang": "en-US",
+        "outputScripts": [
+          "Latin"
+        ],
+        "disallowedScriptLeaked": false,
+        "disallowedLangTagLeaked": false
+      }
+    ],
+    "hotwordEval": {
+      "hitRateWithoutHotwords": 0.0,
+      "hitRateWithHotwords": 0.4286,
+      "falsePositiveRate": 0.0,
+      "positiveDetails": [
+        {
+          "id": "hw_en_01",
+          "hotwords": [
+            "NexRetail",
+            "Qwen",
+            "FastConformer"
+          ],
+          "withoutHotwordsText": "Please open NEX Retail and check the Quin Audio pipeline with Fast Conformer.",
+          "withHotwordsText": "Please open NEX Retail and check the Qwen audio pipeline with FastConformer.",
+          "hitsWithout": 0,
+          "hitsWith": 2
+        },
+        {
+          "id": "hw_ja_en_01",
+          "hotwords": [
+            "NexRetail",
+            "AetherPay"
+          ],
+          "withoutHotwordsText": "NEX Retail の決済画面で Ether Pay を有効にしてください。",
+          "withHotwordsText": "NEX Retail の決済画面で Ether Pay を有効にしてください。",
+          "hitsWithout": 0,
+          "hitsWith": 0
+        },
+        {
+          "id": "hw_zh_en_01",
+          "hotwords": [
+            "NexRetail",
+            "Qwen"
+          ],
+          "withoutHotwordsText": "请确认NX Retail系统里的Quinn语音模块已经启动。",
+          "withHotwordsText": "请确认NexRetail系统里的Quen语音模块已经启动。",
+          "hitsWithout": 0,
+          "hitsWith": 1
+        }
+      ],
+      "negativeDetails": [
+        {
+          "id": "hw_neg_en_01",
+          "confusers": [
+            "NexRetail",
+            "Qwen",
+            "FastConformer",
+            "AetherPay"
+          ],
+          "outputText": "The queen went to the next retail store to pay for a fast train ticket.",
+          "falsePositives": 0
+        },
+        {
+          "id": "hw_neg_ja_01",
+          "confusers": [
+            "NexRetail",
+            "Qwen",
+            "AetherPay"
+          ],
+          "outputText": "次の駅で降りて、近くの店で買い物をします。",
+          "falsePositives": 0
+        }
+      ]
+    },
+    "dynamicSwitchEval": [
+      {
+        "step": 1,
+        "allowlist": [
+          "ja-JP"
+        ],
+        "text": "明日の会議は午前十時から東京オフィスで始まります。"
+      },
+      {
+        "step": 2,
+        "allowlist": [
+          "de-DE"
+        ],
+        "text": "Guten Morgen, die Spracherkennung funktioniert vollständig offline auf dem Gerät."
+      },
+      {
+        "step": 3,
+        "allowlist": [
+          "*"
+        ],
+        "text": "The offline speech recognition engine runs completely on device without internet access."
+      }
+    ],
+    "silenceEdgeCase": {
+      "text": "system",
+      "detectedLang": "en-US"
+    }
+  }
+}

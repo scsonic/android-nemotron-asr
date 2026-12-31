@@ -1,0 +1,450 @@
+{
+  "nemotron-3.5-asr-streaming-0.6b": [
+    {
+      "bcp47": "ar-AR",
+      "displayName": "ar-AR",
+      "modelCode": "ar-AR",
+      "tier": "transcription_ready"
+    },
+    {
+      "bcp47": "bg-BG",
+      "displayName": "bg-BG",
+      "modelCode": "bg-BG",
+      "tier": "broad_coverage"
+    },
+    {
+      "bcp47": "cs-CZ",
+      "displayName": "cs-CZ",
+      "modelCode": "cs-CZ",
+      "tier": "broad_coverage"
+    },
+    {
+      "bcp47": "da-DK",
+      "displayName": "da-DK",
+      "modelCode": "da-DK",
+      "tier": "broad_coverage"
+    },
+    {
+      "bcp47": "de-DE",
+      "displayName": "de-DE",
+      "modelCode": "de-DE",
+      "tier": "transcription_ready"
+    },
+    {
+      "bcp47": "el-GR",
+      "displayName": "el-GR",
+      "modelCode": "el-GR",
+      "tier": "adaptation_ready"
+    },
+    {
+      "bcp47": "en-GB",
+      "displayName": "en-GB",
+      "modelCode": "en-GB",
+      "tier": "transcription_ready"
+    },
+    {
+      "bcp47": "en-US",
+      "displayName": "en-US",
+      "modelCode": "en-US",
+      "tier": "transcription_ready"
+    },
+    {
+      "bcp47": "es-ES",
+      "displayName": "es-ES",
+      "modelCode": "es-ES",
+      "tier": "transcription_ready"
+    },
+    {
+      "bcp47": "es-US",
+      "displayName": "es-US",
+      "modelCode": "es-US",
+      "tier": "transcription_ready"
+    },
+    {
+      "bcp47": "et-EE",
+      "displayName": "et-EE",
+      "modelCode": "et-EE",
+      "tier": "broad_coverage"
+    },
+    {
+      "bcp47": "fi-FI",
+      "displayName": "fi-FI",
+      "modelCode": "fi-FI",
+      "tier": "broad_coverage"
+    },
+    {
+      "bcp47": "fr-CA",
+      "displayName": "fr-CA",
+      "modelCode": "fr-CA",
+      "tier": "transcription_ready"
+    },
+    {
+      "bcp47": "fr-FR",
+      "displayName": "fr-FR",
+      "modelCode": "fr-FR",
+      "tier": "transcription_ready"
+    },
+    {
+      "bcp47": "he-IL",
+      "displayName": "he-IL",
+      "modelCode": "he-IL",
+      "tier": "adaptation_ready"
+    },
+    {
+      "bcp47": "hi-IN",
+      "displayName": "hi-IN",
+      "modelCode": "hi-IN",
+      "tier": "transcription_ready"
+    },
+    {
+      "bcp47": "hr-HR",
+      "displayName": "hr-HR",
+      "modelCode": "hr-HR",
+      "tier": "broad_coverage"
+    },
+    {
+      "bcp47": "hu-HU",
+      "displayName": "hu-HU",
+      "modelCode": "hu-HU",
+      "tier": "broad_coverage"
+    },
+    {
+      "bcp47": "it-IT",
+      "displayName": "it-IT",
+      "modelCode": "it-IT",
+      "tier": "transcription_ready"
+    },
+    {
+      "bcp47": "ja-JP",
+      "displayName": "ja-JP",
+      "modelCode": "ja-JP",
+      "tier": "transcription_ready"
+    },
+    {
+      "bcp47": "ko-KR",
+      "displayName": "ko-KR",
+      "modelCode": "ko-KR",
+      "tier": "transcription_ready"
+    },
+    {
+      "bcp47": "lt-LT",
+      "displayName": "lt-LT",
+      "modelCode": "lt-LT",
+      "tier": "adaptation_ready"
+    },
+    {
+      "bcp47": "lv-LV",
+      "displayName": "lv-LV",
+      "modelCode": "lv-LV",
+      "tier": "adaptation_ready"
+    },
+    {
+      "bcp47": "mt-MT",
+      "displayName": "mt-MT",
+      "modelCode": "mt-MT",
+      "tier": "adaptation_ready"
+    },
+    {
+      "bcp47": "nb-NO",
+      "displayName": "nb-NO",
+      "modelCode": "nb-NO",
+      "tier": "broad_coverage"
+    },
+    {
+      "bcp47": "nl-NL",
+      "displayName": "nl-NL",
+      "modelCode": "nl-NL",
+      "tier": "transcription_ready"
+    },
+    {
+      "bcp47": "nn-NO",
+      "displayName": "nn-NO",
+      "modelCode": "nn-NO",
+      "tier": "adaptation_ready"
+    },
+    {
+      "bcp47": "pl-PL",
+      "displayName": "pl-PL",
+      "modelCode": "pl-PL",
+      "tier": "broad_coverage"
+    },
+    {
+      "bcp47": "pt-BR",
+      "displayName": "pt-BR",
+      "modelCode": "pt-BR",
+      "tier": "transcription_ready"
+    },
+    {
+      "bcp47": "pt-PT",
+      "displayName": "pt-PT",
+      "modelCode": "pt-PT",
+      "tier": "transcription_ready"
+    },
+    {
+      "bcp47": "ro-RO",
+      "displayName": "ro-RO",
+      "modelCode": "ro-RO",
+      "tier": "broad_coverage"
+    },
+    {
+      "bcp47": "ru-RU",
+      "displayName": "ru-RU",
+      "modelCode": "ru-RU",
+      "tier": "transcription_ready"
+    },
+    {
+      "bcp47": "sk-SK",
+      "displayName": "sk-SK",
+      "modelCode": "sk-SK",
+      "tier": "broad_coverage"
+    },
+    {
+      "bcp47": "sl-SI",
+      "displayName": "sl-SI",
+      "modelCode": "sl-SI",
+      "tier": "adaptation_ready"
+    },
+    {
+      "bcp47": "sv-SE",
+      "displayName": "sv-SE",
+      "modelCode": "sv-SE",
+      "tier": "broad_coverage"
+    },
+    {
+      "bcp47": "th-TH",
+      "displayName": "th-TH",
+      "modelCode": "th-TH",
+      "tier": "adaptation_ready"
+    },
+    {
+      "bcp47": "tr-TR",
+      "displayName": "tr-TR",
+      "modelCode": "tr-TR",
+      "tier": "transcription_ready"
+    },
+    {
+      "bcp47": "uk-UA",
+      "displayName": "uk-UA",
+      "modelCode": "uk-UA",
+      "tier": "transcription_ready"
+    },
+    {
+      "bcp47": "vi-VN",
+      "displayName": "vi-VN",
+      "modelCode": "vi-VN",
+      "tier": "transcription_ready"
+    },
+    {
+      "bcp47": "zh-CN",
+      "displayName": "zh-CN",
+      "modelCode": "zh-CN",
+      "tier": "broad_coverage"
+    }
+  ],
+  "qwen3-asr-0.6b": [
+    {
+      "bcp47": "zh-CN",
+      "displayName": "Chinese (Simplified / Mandarin)",
+      "modelCode": "Chinese",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "zh-TW",
+      "displayName": "Chinese (Traditional / Taiwan)",
+      "modelCode": "Chinese",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "en-US",
+      "displayName": "English (US)",
+      "modelCode": "English",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "en-GB",
+      "displayName": "English (UK)",
+      "modelCode": "English",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "yue-HK",
+      "displayName": "Cantonese (Hong Kong)",
+      "modelCode": "Cantonese",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "zh-HK",
+      "displayName": "Cantonese (zh-HK alias)",
+      "modelCode": "Cantonese",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "ar-SA",
+      "displayName": "Arabic",
+      "modelCode": "Arabic",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "de-DE",
+      "displayName": "German",
+      "modelCode": "German",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "fr-FR",
+      "displayName": "French",
+      "modelCode": "French",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "es-ES",
+      "displayName": "Spanish",
+      "modelCode": "Spanish",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "pt-BR",
+      "displayName": "Portuguese (Brazil)",
+      "modelCode": "Portuguese",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "pt-PT",
+      "displayName": "Portuguese (Portugal)",
+      "modelCode": "Portuguese",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "id-ID",
+      "displayName": "Indonesian",
+      "modelCode": "Indonesian",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "it-IT",
+      "displayName": "Italian",
+      "modelCode": "Italian",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "ko-KR",
+      "displayName": "Korean",
+      "modelCode": "Korean",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "ru-RU",
+      "displayName": "Russian",
+      "modelCode": "Russian",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "th-TH",
+      "displayName": "Thai",
+      "modelCode": "Thai",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "vi-VN",
+      "displayName": "Vietnamese",
+      "modelCode": "Vietnamese",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "ja-JP",
+      "displayName": "Japanese",
+      "modelCode": "Japanese",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "tr-TR",
+      "displayName": "Turkish",
+      "modelCode": "Turkish",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "hi-IN",
+      "displayName": "Hindi",
+      "modelCode": "Hindi",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "ms-MY",
+      "displayName": "Malay",
+      "modelCode": "Malay",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "nl-NL",
+      "displayName": "Dutch",
+      "modelCode": "Dutch",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "sv-SE",
+      "displayName": "Swedish",
+      "modelCode": "Swedish",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "da-DK",
+      "displayName": "Danish",
+      "modelCode": "Danish",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "fi-FI",
+      "displayName": "Finnish",
+      "modelCode": "Finnish",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "pl-PL",
+      "displayName": "Polish",
+      "modelCode": "Polish",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "cs-CZ",
+      "displayName": "Czech",
+      "modelCode": "Czech",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "fil-PH",
+      "displayName": "Filipino",
+      "modelCode": "Filipino",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "fa-IR",
+      "displayName": "Persian",
+      "modelCode": "Persian",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "el-GR",
+      "displayName": "Greek",
+      "modelCode": "Greek",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "ro-RO",
+      "displayName": "Romanian",
+      "modelCode": "Romanian",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "hu-HU",
+      "displayName": "Hungarian",
+      "modelCode": "Hungarian",
+      "tier": "supported"
+    },
+    {
+      "bcp47": "mk-MK",
+      "displayName": "Macedonian",
+      "modelCode": "Macedonian",
+      "tier": "supported"
+    }
+  ]
+}
