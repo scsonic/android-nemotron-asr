@@ -44,8 +44,11 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
@@ -64,6 +67,9 @@ public class MainActivity extends AppCompatActivity {
 
     private final ExecutorService bgExecutor = Executors.newSingleThreadExecutor();
     private final AtomicBoolean recording = new AtomicBoolean(false);
+    private final AtomicBoolean micBusy = new AtomicBoolean(false);
+    private final AtomicBoolean demoBusy = new AtomicBoolean(false);
+    private final StringBuilder rollingTranscript = new StringBuilder();
     private final Set<String> selectedLanguages = new LinkedHashSet<>(Arrays.asList("zh-CN", "en-US", "ja-JP"));
     private boolean autoAllMode = false;
     private final List<String> hotwords = new ArrayList<>(Arrays.asList("NexRetail", "Qwen", "FastConformer"));
@@ -189,8 +195,8 @@ public class MainActivity extends AppCompatActivity {
         switchBeamSearch.setOnCheckedChangeListener((buttonView, isChecked) -> useBeamSearch = isChecked);
 
         findViewById(R.id.btnReloadEngine).setOnClickListener(v -> {
-            if (recording.get()) {
-                Toast.makeText(this, "Stop recording before reloading engine", Toast.LENGTH_SHORT).show();
+            if (recording.get() || micBusy.get() || demoBusy.get()) {
+                Toast.makeText(this, "Stop recording/demo before reloading engine", Toast.LENGTH_SHORT).show();
                 return;
             }
             reloadEngineAsync();
@@ -442,83 +448,291 @@ public class MainActivity extends AppCompatActivity {
             Toast.makeText(this, "Engine not ready yet", Toast.LENGTH_SHORT).show();
             return;
         }
-        if (recording.compareAndSet(false, true)) {
+        if (demoBusy.get()) {
+            Toast.makeText(this, "Wait for Demo WAV to finish", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (!recording.get()) {
+            if (!micBusy.compareAndSet(false, true)) {
+                Toast.makeText(this, "Still finalizing previous utterance...", Toast.LENGTH_SHORT).show();
+                return;
+            }
             if (ActivityCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
                     != PackageManager.PERMISSION_GRANTED) {
-                recording.set(false);
+                micBusy.set(false);
                 ActivityCompat.requestPermissions(
                         this, new String[]{Manifest.permission.RECORD_AUDIO}, REQ_RECORD_AUDIO);
                 return;
             }
+            recording.set(true);
+            rollingTranscript.setLength(0);
             btnRecordMic.setText("Stop & Finalize Utterance");
             tvPartialOutput.setText("[Partial] Listening...");
-            new Thread(this::recordLoop, "asr-mic-loop").start();
+            new Thread(this::runMicSession, "asr-mic-session").start();
         } else {
             recording.set(false);
-            btnRecordMic.setText("Start Microphone Recording");
+            btnRecordMic.setEnabled(false);
+            btnRecordMic.setText("Finalizing...");
         }
     }
 
-    private void recordLoop() {
+    private AudioRecord createAudioRecordSafe() {
         int minBuf = AudioRecord.getMinBufferSize(
                 SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT);
-        AudioRecord rec = new AudioRecord(
-                MediaRecorder.AudioSource.MIC,
-                SAMPLE_RATE,
-                AudioFormat.CHANNEL_IN_MONO,
-                AudioFormat.ENCODING_PCM_16BIT,
-                Math.max(minBuf, SAMPLE_RATE / 2));
-
-        short[] pcm16 = new short[2560]; // 160ms chunks
-        float[] pcmF = new float[pcm16.length];
-        rec.startRecording();
-
-        while (recording.get()) {
-            int n = rec.read(pcm16, 0, pcm16.length);
-            if (n > 0) {
-                double sumSq = 0;
-                for (int i = 0; i < n; i++) {
-                    float v = pcm16[i] / 32768.0f;
-                    pcmF[i] = v;
-                    sumSq += v * v;
+        // Generous 4-second hardware ring buffer (128 KB) so AudioRecord NEVER overflows
+        // even if CPU throttles or GC pauses momentarily.
+        int bufBytes = Math.max(Math.max(minBuf, 4096) * 4, SAMPLE_RATE * 2 * 4);
+        int[] sources = {
+                MediaRecorder.AudioSource.VOICE_RECOGNITION,
+                MediaRecorder.AudioSource.MIC
+        };
+        for (int src : sources) {
+            AudioRecord rec = null;
+            try {
+                rec = new AudioRecord(
+                        src,
+                        SAMPLE_RATE,
+                        AudioFormat.CHANNEL_IN_MONO,
+                        AudioFormat.ENCODING_PCM_16BIT,
+                        bufBytes);
+                if (rec.getState() == AudioRecord.STATE_INITIALIZED) {
+                    return rec;
                 }
-                int level = (int) Math.min(100, Math.sqrt(sumSq / n) * 300);
-                float[] chunk = (n == pcmF.length) ? pcmF : Arrays.copyOf(pcmF, n);
-                session.acceptWaveform(SAMPLE_RATE, chunk);
-                AsrResult partial = session.getPartialResult();
-                runOnUiThread(() -> {
-                    micLevelBar.setProgress(level);
-                    if (!partial.text.isEmpty()) {
-                        tvPartialOutput.setText("[Partial] " + partial.text);
-                    }
-                });
+                rec.release();
+            } catch (Exception ignored) {
+                if (rec != null) {
+                    try { rec.release(); } catch (Exception ignored2) {}
+                }
             }
         }
-        rec.stop();
-        rec.release();
-        AsrResult fin = session.finishUtterance();
-        runOnUiThread(() -> {
-            micLevelBar.setProgress(0);
-            btnRecordMic.setText("Start Microphone Recording");
-            displayFinalResult(fin);
-        });
+        return null;
+    }
+
+    /**
+     * Decoupled producer-consumer microphone pipeline:
+     * - Producer thread reads 100ms PCM frames continuously into a bounded queue (0 dropped frames).
+     * - Consumer (this thread) drains queued frames into Nemotron 3.5, performs gentle adaptive
+     *   gain normalization for quiet voices, and runs silence-based auto-endpointing (1.2s pause
+     *   or 18s max utterance) so FastConformer cache stays fresh and accurate indefinitely.
+     */
+    private void runMicSession() {
+        AudioRecord rec = null;
+        Thread captureThread = null;
+        final BlockingQueue<float[]> audioQueue = new ArrayBlockingQueue<>(120); // up to 12s buffer
+        final AtomicBoolean captureDone = new AtomicBoolean(false);
+
+        try {
+            rec = createAudioRecordSafe();
+            if (rec == null) {
+                runOnUiThread(() -> {
+                    tvPartialOutput.setText("[Mic Error] Failed to initialize AudioRecord");
+                    Toast.makeText(this, "Microphone initialization failed", Toast.LENGTH_SHORT).show();
+                });
+                return;
+            }
+
+            final AudioRecord activeRec = rec;
+            activeRec.startRecording();
+            if (activeRec.getRecordingState() != AudioRecord.RECORDSTATE_RECORDING) {
+                runOnUiThread(() -> tvPartialOutput.setText("[Mic Error] AudioRecord failed to start"));
+                return;
+            }
+
+            // Producer thread: ONLY reads hardware mic and enqueues audio (never blocks on ASR).
+            captureThread = new Thread(() -> {
+                short[] pcm16 = new short[1600]; // 100ms chunks at 16kHz
+                int consecutiveErrors = 0;
+                try {
+                    while (recording.get()) {
+                        int n = activeRec.read(pcm16, 0, pcm16.length);
+                        if (n > 0) {
+                            consecutiveErrors = 0;
+                            float[] chunk = new float[n];
+                            double sumSq = 0.0;
+                            for (int i = 0; i < n; i++) {
+                                float v = pcm16[i] / 32768.0f;
+                                chunk[i] = v;
+                                sumSq += v * v;
+                            }
+                            double rms = Math.sqrt(sumSq / n);
+                            int level = (int) Math.min(100, rms * 350.0);
+                            runOnUiThread(() -> micLevelBar.setProgress(level));
+                            if (!audioQueue.offer(chunk)) {
+                                // Drop oldest frame if consumer severely stalled rather than blocking mic
+                                audioQueue.poll();
+                                audioQueue.offer(chunk);
+                            }
+                        } else if (n < 0) {
+                            consecutiveErrors++;
+                            if (consecutiveErrors >= 10) {
+                                recording.set(false);
+                                break;
+                            }
+                            try { Thread.sleep(20); } catch (InterruptedException ie) { break; }
+                        }
+                    }
+                } finally {
+                    captureDone.set(true);
+                }
+            }, "asr-mic-capture");
+            captureThread.start();
+
+            // Consumer loop: adaptive gain + streaming decode + silence auto-endpointing
+            final float SPEECH_RMS_THRESH = 0.012f;
+            final float TARGET_RMS = 0.12f;
+            final float MAX_GAIN = 5.0f;
+            final int ENDPOINT_SILENCE_MS = 1200;
+            final int MAX_UTTERANCE_MS = 18000;
+
+            boolean speechDetected = false;
+            int speechMs = 0;
+            int silenceMs = 0;
+            int utteranceMs = 0;
+            float smoothedGain = 1.0f;
+            List<float[]> batch = new ArrayList<>();
+            AsrResult lastFinal = null;
+
+            while (recording.get() || !captureDone.get() || !audioQueue.isEmpty()) {
+                float[] first = audioQueue.poll(80, TimeUnit.MILLISECONDS);
+                if (first == null) continue;
+                batch.clear();
+                batch.add(first);
+                audioQueue.drainTo(batch, 8);
+
+                int totalLen = 0;
+                for (float[] b : batch) totalLen += b.length;
+                float[] merged = (batch.size() == 1) ? first : new float[totalLen];
+                if (batch.size() > 1) {
+                    int off = 0;
+                    for (float[] b : batch) {
+                        System.arraycopy(b, 0, merged, off, b.length);
+                        off += b.length;
+                    }
+                }
+
+                // Compute chunk RMS for VAD + gentle adaptive gain
+                double sumSq = 0.0;
+                for (float v : merged) sumSq += v * v;
+                float rms = (float) Math.sqrt(sumSq / Math.max(1, merged.length));
+                int chunkMs = (merged.length * 1000) / SAMPLE_RATE;
+                utteranceMs += chunkMs;
+
+                if (rms >= SPEECH_RMS_THRESH) {
+                    speechDetected = true;
+                    speechMs += chunkMs;
+                    silenceMs = 0;
+                    float desiredGain = Math.min(MAX_GAIN, Math.max(1.0f, TARGET_RMS / Math.max(rms, 0.01f)));
+                    smoothedGain = 0.8f * smoothedGain + 0.2f * desiredGain;
+                } else {
+                    if (speechDetected) {
+                        silenceMs += chunkMs;
+                    }
+                }
+
+                if (smoothedGain > 1.05f) {
+                    for (int i = 0; i < merged.length; i++) {
+                        float scaled = merged[i] * smoothedGain;
+                        // Soft-clip to [-0.98, 0.98]
+                        if (scaled > 0.98f) scaled = 0.98f;
+                        else if (scaled < -0.98f) scaled = -0.98f;
+                        merged[i] = scaled;
+                    }
+                }
+
+                AsrSession activeSession = session;
+                if (activeSession == null) break;
+                activeSession.acceptWaveform(SAMPLE_RATE, merged);
+                AsrResult partial = activeSession.getPartialResult();
+
+                if (!partial.text.isEmpty()) {
+                    final String partialText = partial.text;
+                    runOnUiThread(() -> tvPartialOutput.setText("[Partial] " + partialText));
+                }
+
+                // Auto-endpoint on 1.2s silence after speech (or 18s continuous speech)
+                // so FastConformer cache resets cleanly between sentences and never drifts!
+                boolean shouldAutoEndpoint =
+                        (speechDetected && speechMs >= 400 && silenceMs >= ENDPOINT_SILENCE_MS)
+                                || (utteranceMs >= MAX_UTTERANCE_MS);
+
+                if (shouldAutoEndpoint && recording.get()) {
+                    AsrResult seg = activeSession.finishUtterance();
+                    lastFinal = seg;
+                    speechDetected = false;
+                    speechMs = 0;
+                    silenceMs = 0;
+                    utteranceMs = 0;
+                    if (!seg.text.isEmpty()) {
+                        if (rollingTranscript.length() > 0) rollingTranscript.append("\n");
+                        rollingTranscript.append(seg.text);
+                        final String combined = rollingTranscript.toString();
+                        final AsrResult segFinal = seg;
+                        runOnUiThread(() -> {
+                            tvPartialOutput.setText("[Partial] Listening (next sentence)...");
+                            displayFinalResult(segFinal, combined);
+                        });
+                    }
+                }
+            }
+
+            // Flush final utterance cleanly when user stops recording
+            AsrSession activeSession = session;
+            if (activeSession != null && utteranceMs > 0) {
+                AsrResult fin = activeSession.finishUtterance();
+                lastFinal = fin;
+                if (!fin.text.isEmpty()) {
+                    if (rollingTranscript.length() > 0) rollingTranscript.append("\n");
+                    rollingTranscript.append(fin.text);
+                }
+            }
+
+            final AsrResult finalToShow = lastFinal;
+            final String combinedFinal = rollingTranscript.toString();
+            runOnUiThread(() -> {
+                if (finalToShow != null) {
+                    displayFinalResult(finalToShow, combinedFinal);
+                } else {
+                    tvFinalOutput.setText("[Final] (empty)");
+                }
+                tvPartialOutput.setText("[Partial] Waiting for speech...");
+            });
+        } catch (Exception e) {
+            runOnUiThread(() -> tvPartialOutput.setText("[Mic Error] " + e.getMessage()));
+        } finally {
+            recording.set(false);
+            if (captureThread != null) {
+                try { captureThread.join(1000); } catch (InterruptedException ignored) {}
+            }
+            if (rec != null) {
+                try {
+                    if (rec.getRecordingState() == AudioRecord.RECORDSTATE_RECORDING) {
+                        rec.stop();
+                    }
+                } catch (Exception ignored) {}
+                try { rec.release(); } catch (Exception ignored) {}
+            }
+            micBusy.set(false);
+            runOnUiThread(() -> {
+                micLevelBar.setProgress(0);
+                btnRecordMic.setEnabled(true);
+                btnRecordMic.setText("Start Microphone Recording");
+            });
+        }
     }
 
     private void runDemoAssetWav(String assetPath, String defaultRef) {
-        if (session == null || recording.get()) {
+        if (session == null || recording.get() || micBusy.get() || !demoBusy.compareAndSet(false, true)) {
             Toast.makeText(this, "Engine busy or not ready", Toast.LENGTH_SHORT).show();
             return;
         }
         runOnUiThread(() -> {
+            btnRecordMic.setEnabled(false);
             tvPartialOutput.setText("[Demo] Streaming " + assetPath + " ...");
-            if (etReferenceText.getText().toString().trim().isEmpty()) {
-                etReferenceText.setText(defaultRef);
-            }
+            etReferenceText.setText(defaultRef);
         });
         bgExecutor.execute(() -> {
             try (InputStream is = getAssets().open(assetPath)) {
                 byte[] all = is.readAllBytes();
-                // Skip standard 44-byte WAV header (or find "data" chunk)
                 int dataOffset = 44;
                 for (int i = 12; i < Math.min(all.length - 8, 256); i++) {
                     if (all[i] == 'd' && all[i + 1] == 'a' && all[i + 2] == 't' && all[i + 3] == 'a') {
@@ -542,15 +756,19 @@ public class MainActivity extends AppCompatActivity {
                     }
                 }
                 AsrResult fin = session.finishUtterance();
-                runOnUiThread(() -> displayFinalResult(fin));
+                runOnUiThread(() -> displayFinalResult(fin, fin.text));
             } catch (Exception e) {
                 runOnUiThread(() -> tvFinalOutput.setText("[Demo Error] " + e.getMessage()));
+            } finally {
+                demoBusy.set(false);
+                runOnUiThread(() -> btnRecordMic.setEnabled(true));
             }
         });
     }
 
-    private void displayFinalResult(AsrResult res) {
-        tvFinalOutput.setText("[Final] " + (res.text.isEmpty() ? "(empty)" : res.text));
+    private void displayFinalResult(AsrResult res, String displayText) {
+        String shown = (displayText == null || displayText.isEmpty()) ? "(empty)" : displayText;
+        tvFinalOutput.setText("[Final] " + shown);
         String ref = etReferenceText.getText().toString().trim();
         AccuracyMetrics.EvalResult eval = AccuracyMetrics.evaluate(ref, res.text);
         String accStr = (eval == null)

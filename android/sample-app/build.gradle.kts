@@ -10,8 +10,8 @@ android {
         applicationId = "com.scsonic.nemotronasr"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.0.2"
+        versionCode = 4
+        versionName = "1.0.3"
 
         // Strictly arm64-v8a only (for Google Play ARM64 release)
         ndk {
