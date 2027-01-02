@@ -18,20 +18,20 @@ import java.net.URL;
  */
 public final class ModelAssetExtractor {
     public static final String MODEL_SUBDIR = "nemotron-3.5-multihot-320ms-mnn";
-    public static final String ENCODER_FILE = "encoder_int4.mnn";
+    public static final String ENCODER_FILE = "encoder_int8.mnn";
     public static final String HF_BASE_URL =
-            "https://huggingface.co/evankuo/nemotron-3.5-asr-streaming-multihot-0.6b-int8/resolve/main/mnn-int4/";
+            "https://huggingface.co/evankuo/nemotron-3.5-asr-streaming-multihot-0.6b-int8/resolve/main/mnn-int8/";
 
     private static final String[] REQUIRED_FILES = {
             "tokens.txt",
             "model_config.json",
             "joiner.mnn",
             "decoder.mnn",
-            "encoder_int4.mnn",
-            "encoder_int4.mnn.weight"
+            "encoder_int8.mnn",
+            "encoder_int8.mnn.weight"
     };
 
-    private static final long TOTAL_EXPECTED_BYTES = 439_528_800L;
+    private static final long TOTAL_EXPECTED_BYTES = 746_225_000L;
 
     public interface ProgressListener {
         void onProgress(int pct, String message);

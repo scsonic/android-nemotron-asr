@@ -602,7 +602,20 @@ void MnnNemotronAsr::SetHotwords(const std::vector<std::string>& hotwords, float
         }
       }
       if (best_id >= 0) {
-        impl_->hotword_token_bias[best_id] = std::max(impl_->hotword_token_bias[best_id], boost_score * 0.5f);
+        // Only boost distinctive multi-char pieces (avoid boosting 1-2 char Latin fragments
+        // that would corrupt unrelated utterances).
+        const std::string& tok = impl_->id2tok[best_id];
+        size_t clean_len = tok.size();
+        if (clean_len >= 3 &&
+            static_cast<unsigned char>(tok[0]) == 0xE2 &&
+            static_cast<unsigned char>(tok[1]) == 0x96 &&
+            static_cast<unsigned char>(tok[2]) == 0x81) {
+          clean_len -= 3;
+        }
+        if (clean_len >= 3) {
+          impl_->hotword_token_bias[best_id] =
+              std::max(impl_->hotword_token_bias[best_id], boost_score * 0.35f);
+        }
         pos += best_len;
       } else {
         pos += 1;
