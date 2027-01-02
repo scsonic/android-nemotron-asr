@@ -9,9 +9,10 @@
 namespace mnn_asr {
 
 enum class BackendType {
-  kCpu = 0,     // ARMv8.2 FP16 + SDOT
-  kOpenCL = 1,  // Mali-G710 / Adreno OpenCL GPU
-  kVulkan = 2,  // Mali-G710 / Adreno Vulkan GPU
+  kCpu = 0,     // ARMv8.2 FP16 + SDOT / i8mm
+  kOpenCL = 1,  // Adreno / Mali OpenCL GPU
+  kVulkan = 2,  // Adreno / Mali Vulkan GPU
+  kQnnHtp = 3,  // Qualcomm Hexagon HTP NPU (libMNN_Backend_QNN.so)
 };
 
 struct MnnAsrConfig {

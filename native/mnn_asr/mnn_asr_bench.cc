@@ -63,6 +63,7 @@ int main(int argc, char** argv) {
       std::string b = argv[++i];
       if (b == "opencl") cfg.backend = mnn_asr::BackendType::kOpenCL;
       else if (b == "vulkan") cfg.backend = mnn_asr::BackendType::kVulkan;
+      else if (b == "qnn" || b == "npu" || b == "htp") cfg.backend = mnn_asr::BackendType::kQnnHtp;
       else cfg.backend = mnn_asr::BackendType::kCpu;
     }
   }

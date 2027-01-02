@@ -146,9 +146,9 @@ public class MainActivity extends AppCompatActivity {
         Chip cCpu = findViewById(R.id.chipCpu);
         Chip cGpu = findViewById(R.id.chipGpu);
         Chip cNpu = findViewById(R.id.chipNpu);
-        if (cCpu != null) cCpu.setText("CPU (MNN ARM82 FP16)");
-        if (cGpu != null) cGpu.setText("GPU (MNN OpenCL)");
-        if (cNpu != null) cNpu.setText("GPU (MNN Vulkan)");
+        if (cCpu != null) cCpu.setText("CPU (MNN ARM82)");
+        if (cGpu != null) cGpu.setText("GPU (OpenCL)");
+        if (cNpu != null) cNpu.setText("NPU (QNN HTP)");
         if (switchBeamSearch != null) {
             switchBeamSearch.setText("Auto VAD");
             switchBeamSearch.setChecked(true);
@@ -182,7 +182,7 @@ public class MainActivity extends AppCompatActivity {
             } else if (id == R.id.chipGpu) {
                 requestedBackend = MnnAsrBridge.BACKEND_OPENCL;
             } else if (id == R.id.chipNpu) {
-                requestedBackend = MnnAsrBridge.BACKEND_VULKAN;
+                requestedBackend = MnnAsrBridge.BACKEND_QNN_HTP;
             }
         });
 

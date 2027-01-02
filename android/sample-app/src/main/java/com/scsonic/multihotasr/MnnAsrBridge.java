@@ -8,6 +8,7 @@ public final class MnnAsrBridge {
     public static final int BACKEND_CPU = 0;
     public static final int BACKEND_OPENCL = 1;
     public static final int BACKEND_VULKAN = 2;
+    public static final int BACKEND_QNN_HTP = 3;
 
     static {
         System.loadLibrary("MNN");

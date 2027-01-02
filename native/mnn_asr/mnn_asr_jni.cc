@@ -72,6 +72,7 @@ Java_com_scsonic_multihotasr_MnnAsrBridge_nativeCreate(
   cfg.num_threads = num_threads > 0 ? num_threads : 4;
   if (backend_id == 1) cfg.backend = mnn_asr::BackendType::kOpenCL;
   else if (backend_id == 2) cfg.backend = mnn_asr::BackendType::kVulkan;
+  else if (backend_id == 3) cfg.backend = mnn_asr::BackendType::kQnnHtp;
   else cfg.backend = mnn_asr::BackendType::kCpu;
 
   EnsureGpuBackendLoaded(cfg.backend);

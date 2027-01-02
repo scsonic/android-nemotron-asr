@@ -17,6 +17,7 @@
 #include <unordered_set>
 
 #if defined(__linux__) || defined(__ANDROID__)
+#include <dlfcn.h>
 #include <sched.h>
 #include <unistd.h>
 #endif
@@ -460,13 +461,28 @@ bool MnnNemotronAsr::Init(const MnnAsrConfig& cfg, std::string* err_out) {
   if (cfg.backend == BackendType::kOpenCL) {
     enc_sc.type = MNN_FORWARD_OPENCL;
     enc_sc.backupType = MNN_FORWARD_CPU;
-    // MNN_GPU_TUNING_FAST | MNN_GPU_MEMORY_BUFFER for Mali-G710 low-latency streaming
     enc_sc.mode = MNN_GPU_TUNING_FAST | MNN_GPU_MEMORY_BUFFER;
-    impl_->active_backend_name = "OpenCL GPU (Mali-G710 FP16)";
+    impl_->active_backend_name = "OpenCL GPU (FP16)";
   } else if (cfg.backend == BackendType::kVulkan) {
     enc_sc.type = MNN_FORWARD_VULKAN;
     enc_sc.backupType = MNN_FORWARD_CPU;
-    impl_->active_backend_name = "Vulkan GPU (Mali-G710 FP16)";
+    impl_->active_backend_name = "Vulkan GPU (FP16)";
+  } else if (cfg.backend == BackendType::kQnnHtp) {
+#if defined(__linux__) || defined(__ANDROID__)
+    static bool qnn_registered = false;
+    if (!qnn_registered) {
+      void* qh = dlopen("libMNN_Backend_QNN.so", RTLD_NOW | RTLD_GLOBAL);
+      if (qh) {
+        using RegFn = int (*)(void);
+        auto fn = reinterpret_cast<RegFn>(dlsym(qh, "MNNRegisterQNNRuntime"));
+        if (fn) fn();
+        qnn_registered = true;
+      }
+    }
+#endif
+    enc_sc.type = MNN_FORWARD_QNN;
+    enc_sc.backupType = MNN_FORWARD_CPU;
+    impl_->active_backend_name = "Qualcomm QNN HTP (NPU)";
   } else {
     enc_sc.type = MNN_FORWARD_CPU;
     impl_->active_backend_name = "CPU (MNN ARM82 FP16+SDOT)";
