@@ -10,8 +10,8 @@ android {
         applicationId = "com.scsonic.nemotronasr"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "1.0.3"
+        versionCode = 5
+        versionName = "2.0.0"
 
         // Strictly arm64-v8a only (for Google Play ARM64 release)
         ndk {
@@ -60,7 +60,6 @@ android {
 }
 
 dependencies {
-    implementation(project(":asr-sdk"))
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("com.google.android.material:material:1.12.0")
     implementation("androidx.constraintlayout:constraintlayout:2.2.0")

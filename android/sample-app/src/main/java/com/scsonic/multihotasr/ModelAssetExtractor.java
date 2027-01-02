@@ -11,45 +11,45 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 
 /**
- * Resolves the Multi-Hot Nemotron 3.5 INT8 ONNX model directory.
+ * Resolves the Pure C++ MNN Multi-Hot Nemotron 3.5 INT4 HQQ model directory (~420 MB).
  * 1. Uses pre-installed external sideload directory if present (zero download).
  * 2. Uses already-downloaded internal app storage if present.
- * 3. Otherwise downloads the 4 INT8 ONNX files from HuggingFace with live progress.
+ * 3. Otherwise downloads the MNN INT4 HQQ model files from HuggingFace with live progress.
  */
 public final class ModelAssetExtractor {
-    public static final String MODEL_SUBDIR = "nemotron-3.5-multihot-320ms-int8";
+    public static final String MODEL_SUBDIR = "nemotron-3.5-multihot-320ms-mnn";
+    public static final String ENCODER_FILE = "encoder_int4.mnn";
     public static final String HF_BASE_URL =
-            "https://huggingface.co/evankuo/nemotron-3.5-asr-streaming-multihot-0.6b-int8/resolve/main/";
+            "https://huggingface.co/evankuo/nemotron-3.5-asr-streaming-multihot-0.6b-int8/resolve/main/mnn-int4/";
 
     private static final String[] REQUIRED_FILES = {
             "tokens.txt",
-            "joiner.int8.onnx",
-            "decoder.int8.onnx",
-            "encoder.int8.onnx"
+            "model_config.json",
+            "joiner.mnn",
+            "decoder.mnn",
+            "encoder_int4.mnn",
+            "encoder_int4.mnn.weight"
     };
 
-    private static final long TOTAL_EXPECTED_BYTES = 682_185_633L;
+    private static final long TOTAL_EXPECTED_BYTES = 439_528_800L;
 
     public interface ProgressListener {
         void onProgress(int pct, String message);
     }
 
     public static File ensureModelReady(Context ctx, ProgressListener listener) throws IOException {
-        // 1. Check external sideload path (e.g. adb push on Pixel 7)
         File extDir = new File(ctx.getExternalFilesDir(null), "models/" + MODEL_SUBDIR);
         if (hasAllFiles(extDir)) {
-            if (listener != null) listener.onProgress(100, "Using local model directory");
+            if (listener != null) listener.onProgress(100, "Using local MNN INT4 model");
             return extDir;
         }
 
-        // 2. Check already-downloaded internal directory
         File internalDir = new File(ctx.getFilesDir(), "models/" + MODEL_SUBDIR);
         if (hasAllFiles(internalDir)) {
-            if (listener != null) listener.onProgress(100, "Model ready in internal storage");
+            if (listener != null) listener.onProgress(100, "MNN INT4 model ready in internal storage");
             return internalDir;
         }
 
-        // 3. Download from HuggingFace
         if (!internalDir.exists() && !internalDir.mkdirs()) {
             throw new IOException("Failed to create model dir: " + internalDir);
         }
@@ -100,7 +100,7 @@ public final class ModelAssetExtractor {
                 throw new IOException("Failed to finalize downloaded file: " + outFile);
             }
         }
-        if (listener != null) listener.onProgress(100, "Model download complete");
+        if (listener != null) listener.onProgress(100, "MNN model download complete");
         return internalDir;
     }
 
@@ -111,7 +111,7 @@ public final class ModelAssetExtractor {
             conn.setInstanceFollowRedirects(false);
             conn.setConnectTimeout(30_000);
             conn.setReadTimeout(60_000);
-            conn.setRequestProperty("User-Agent", "AndroidNemotronASR/1.0.1");
+            conn.setRequestProperty("User-Agent", "AndroidNemotronASR/2.0.0");
             int code = conn.getResponseCode();
             if (code == HttpURLConnection.HTTP_MOVED_PERM
                     || code == HttpURLConnection.HTTP_MOVED_TEMP
